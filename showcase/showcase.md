@@ -37,10 +37,21 @@ links:
 
 Stein Variational Gradient Descent (SVGD) [Liu2016SVGD] moves a cloud of particles so that their
 distribution approaches a target distribution $\pi$. This page presents the theory of SVGD on a
-compact domain $\Omega \subseteq \mathbb{R}^d$, as formalized in Lean. Each statement below is a
-translation of the Lean statement. Each proof is given as a map of its arguments, or as one
-sentence when it is short. The Lean statement and the Lean proof of each result can be unfolded
-below it.
+compact domain $\Omega \subseteq \mathbb{R}^d$, as formalized in Lean.
+
+The main results concern SVGD in continuous time. Let $\rho_t$ be the distribution of the particles
+at time $t$. [Theorem 4](#SVGD.exists_continuous_time_dynamics) shows that the dynamics exists for
+all times when $\rho_0$ is carried by $\Omega$, and that the particles never leave $\Omega$.
+[Theorem 6](#SVGD.time_derivative_kl) shows that the Kullback–Leibler divergence to $\pi$ decreases
+along it at the rate of the [kernelized Stein discrepancy](#SVGD.kernelSteinDiscrepancy)
+$\mathfrak{K}$. For every $t \ge 0$, we have that
+$$\frac{d}{dt} \mathrm{KL}(\rho_t \,\|\, \pi) = -\mathfrak{K}(\rho_t \mid \pi).$$
+[Theorem 7](#SVGD.convergence_to_target) shows that $\rho_t$ converges weakly to $\pi$ when the
+kernel is [Stein-universal](#SVGD.IsSteinUniversal).
+
+Each statement below is a translation of the Lean statement. Each proof is given as a map of its
+arguments, or as one sentence when it is short. The Lean statement and the Lean proof of each
+result can be unfolded below it.
 
 ## Setting
 
@@ -729,8 +740,7 @@ modified to be bounded and Lipschitz, as Assumption 2 requires, without changing
 particles start near the cusp and follow the iteration above with $\varepsilon = 0.08$. **Left.**
 The particles at the iterations $n = 0$, $300$ and $3000$. They spread over the two modes of $\pi$,
 and none of them leaves $\Omega$. **Right.** The KSD of the empirical measure $\rho_n$, computed
-from the kernel as a double sum over the particles. [Theorem 7](#SVGD.convergence_to_target) does
-not cover empirical measures.
+from the kernel as a double sum over the particles.
 ```
 
 ## SVGD in continuous time
