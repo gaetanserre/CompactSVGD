@@ -98,13 +98,13 @@ regularity of $\partial \Omega$ is assumed.
 ```
 
 For instance, the Boltzmann distribution $p = e^{-\kappa f} / Z$ of a continuously differentiable
-function $f$, restricted to a compact set of positive measure, satisfies Assumption 1 with
+function $f$, restricted to a compact set of positive measure, satisfies [Assumption 1](#SVGD.TargetAssumption) with
 $s = -\kappa Df$. A measure at finite Kullback–Leibler divergence from $\pi$ is carried by $\Omega$.
 
 {{SVGD.TargetAssumption.ae_mem_of_klDiv_ne_top | Property}}
 
 ```informal SVGD.TargetAssumption.ae_mem_of_klDiv_ne_top | Finite divergence implies support in $\Omega$
-Suppose that Assumption 1 holds and that $\Omega$ is measurable. Let $\rho$ be a measure on
+Suppose that [Assumption 1](#SVGD.TargetAssumption) holds and that $\Omega$ is measurable. Let $\rho$ be a measure on
 $\mathbb{R}^d$ such that $\mathrm{KL}(\rho \,\|\, \pi) < \infty$. Then,
 $\rho(\mathbb{R}^d \setminus \Omega) = 0$.
 ```
@@ -221,7 +221,7 @@ The next lemma expresses the Kullback–Leibler divergence of a transported meas
 {{SVGD.transport_kl_ne_top | Lemma 2 (i)}}
 
 ```informal SVGD.transport_kl_ne_top | Transport of the Kullback–Leibler divergence
-Suppose that $\Omega$ is compact and that Assumption 1 holds. Let $\Psi$ be a homeomorphism of
+Suppose that $\Omega$ is compact and that [Assumption 1](#SVGD.TargetAssumption) holds. Let $\Psi$ be a homeomorphism of
 $\mathbb{R}^d$, differentiable at every point of $\Omega$, such that $\Psi(\Omega) = \Omega$ and
 $\det D\Psi(x) > 0$ for every $x \in \Omega$. Let $\rho$ be a probability measure on
 $\mathbb{R}^d$ such that $\mathrm{KL}(\rho \,\|\, \pi) < \infty$ and $\log \det D\Psi$ is
@@ -258,7 +258,7 @@ derivative at the identity is the *first variation* of the Kullback–Leibler di
 {{SVGD.first_variation_integrable | Theorem 1 (i)}}
 
 ```informal SVGD.first_variation_integrable | First variation of the Kullback–Leibler divergence
-Suppose that $\Omega$ is compact and that Assumption 1 holds. Let
+Suppose that $\Omega$ is compact and that [Assumption 1](#SVGD.TargetAssumption) holds. Let
 $v : \mathbb{R}^d \to \mathbb{R}^d$ be continuously differentiable and $K_v$-Lipschitz, with
 $v(y) = 0$ for every $y \in \partial \Omega$. Let $\rho$ be a probability measure on
 $\mathbb{R}^d$ such that $\mathrm{KL}(\rho \,\|\, \pi) < \infty$. Then, $\mathcal{A}_s v$ is
@@ -267,7 +267,7 @@ $\rho$-integrable.
 
 ```sketch SVGD.first_variation_integrable
 $\mathcal{A}_s v$ is continuous on the compact set $\Omega$, which carries $\rho$ by the
-[Property](#SVGD.TargetAssumption.ae_mem_of_klDiv_ne_top) of Assumption 1.
+[Property](#SVGD.TargetAssumption.ae_mem_of_klDiv_ne_top) of [Assumption 1](#SVGD.TargetAssumption).
 ```
 
 {{SVGD.first_variation_ne_top | Theorem 1 (ii)}}
@@ -304,7 +304,7 @@ L2: `SVGD.transport_kl` <- L1, det
   > Here, $\ell(\varepsilon, x) = \log p(x + \varepsilon v(x)) - \log p(x) + \log \det(I_d + \varepsilon Dv(x))$.
 der: step <- L1
   $\partial_\varepsilon \ell(\varepsilon, x)$, by the chain rule
-  > We have that $$\partial_\varepsilon \ell(\varepsilon, x) = s(x + \varepsilon v(x))(v(x)) + \frac{D\det(I_d + \varepsilon Dv(x))(Dv(x))}{\det(I_d + \varepsilon Dv(x))}.$$ On $\Omega^\circ$, which $\Psi_\varepsilon$ preserves, this follows from the chain rule and (iii) of Assumption 1. On $\partial \Omega$, $v = 0$ and both sides vanish.
+  > We have that $$\partial_\varepsilon \ell(\varepsilon, x) = s(x + \varepsilon v(x))(v(x)) + \frac{D\det(I_d + \varepsilon Dv(x))(Dv(x))}{\det(I_d + \varepsilon Dv(x))}.$$ On $\Omega^\circ$, which $\Psi_\varepsilon$ preserves, this follows from the chain rule and (iii) of [Assumption 1](#SVGD.TargetAssumption). On $\partial \Omega$, $v = 0$ and both sides vanish.
 bound: step <- der, det
   $|\partial_\varepsilon \ell(\varepsilon, x)| \le M_s M_v + 2M$
   > $M_s$ and $M_v$ are the maxima of $\|s\|$ and $\|v\|$ on $\Omega$, and $M$ bounds the derivative of the determinant. They are finite by continuity on compact sets.
@@ -324,7 +324,7 @@ minimal at $\pi$.
 {{SVGD.stein_identity_integrable | Corollary 1 (i)}}
 
 ```informal SVGD.stein_identity_integrable | Stein's identity for the target distribution
-Suppose that $\Omega$ is compact and that Assumption 1 holds. Let
+Suppose that $\Omega$ is compact and that [Assumption 1](#SVGD.TargetAssumption) holds. Let
 $v : \mathbb{R}^d \to \mathbb{R}^d$ be continuously differentiable and Lipschitz, with $v(y) = 0$
 for every $y \in \partial \Omega$. Then, $\mathcal{A}_s v$ is $\pi$-integrable.
 ```
@@ -394,9 +394,9 @@ $f \in \mathcal{H}$ is not a vector field by itself. It defines one through the 
 $$f_\Phi(y) = \big(\langle f_1, \Phi(y) \rangle_{H_0}, \dots, \langle f_d, \Phi(y) \rangle_{H_0}\big).$$
 Each coordinate of $f_\Phi$ is a linear model in the features. We have that $f_\Phi = P_f \circ
 \Phi$, where $P_f$ is the [pairing](#SVGD.pairing) $u \mapsto (\langle f_i, u \rangle_{H_0})_i$. By
-the Cauchy–Schwarz inequality, $\|P_f\| \le \|f\|_{\mathcal{H}}$. Thus, by Assumption 2, $f_\Phi$ is
+the Cauchy–Schwarz inequality, $\|P_f\| \le \|f\|_{\mathcal{H}}$. Thus, by [Assumption 2](#SVGD.KernelAssumption), $f_\Phi$ is
 continuously differentiable, $\|f\|_{\mathcal{H}} K$-Lipschitz, bounded by $\|f\|_{\mathcal{H}} C$,
-and zero on $\partial \Omega$. Theorem 1 and Corollary 1 apply to it.
+and zero on $\partial \Omega$. [Theorem 1](#SVGD.first_variation) and [Corollary 1](#SVGD.stein_identity) apply to it.
 
 When $H_0$ is the RKHS of a kernel $k_0$ and $\Phi(y) = k_0(\cdot, y)$, the reproducing property
 gives $f_\Phi = f$. Conversely, $H_0$ need not be the RKHS of $k$. Translation-invariant kernels,
@@ -406,8 +406,8 @@ vanishes on $\partial \Omega$, satisfy it, with $\Phi = w \Phi_0$.
 {{SVGD.StandingAssumptions | Assumptions}}
 
 ```informal SVGD.StandingAssumptions | The standing assumptions
-$\Omega \subseteq \mathbb{R}^d$ is compact, the target distribution $\pi$ satisfies Assumption 1
-with density $p$ and score $s$, and the feature map $\Phi$ satisfies Assumption 2 with constants
+$\Omega \subseteq \mathbb{R}^d$ is compact, the target distribution $\pi$ satisfies [Assumption 1](#SVGD.TargetAssumption)
+with density $p$ and score $s$, and the feature map $\Phi$ satisfies [Assumption 2](#SVGD.KernelAssumption) with constants
 $K$ and $C$.
 ```
 
@@ -431,7 +431,7 @@ supremum is reached ([Theorem 2](#SVGD.stein_witness_ksd)).
 ```
 
 Under the standing assumptions, $\mathcal{A}_s f_\Phi$ is continuous on $\Omega$ for every
-$f \in \mathcal{H}$. By Corollary 1, $\mathfrak{K}(\pi \mid \pi) = 0$. The supremum is reached at an
+$f \in \mathcal{H}$. By [Corollary 1](#SVGD.stein_identity), $\mathfrak{K}(\pi \mid \pi) = 0$. The supremum is reached at an
 explicit element of $\mathcal{H}$, which we now compute.
 
 ### The Stein witness
@@ -499,14 +499,14 @@ $\xi$ is continuous on the compact set $\Omega$, which carries the probability m
 ```
 
 In the rest of the page, $B$ denotes a bound of $\|\xi_x\|_{\mathcal{H}}$ on $\Omega$, as given by
-Lemma 4 (ii).
+[Lemma 4 (ii)](#SVGD.xi_regularity_exists_bound).
 
 {{SVGD.steinWitness | Definition}}
 
 ```informal SVGD.steinWitness | Stein witness
 Let $\Phi : \mathbb{R}^d \to H_0$, $s : \mathbb{R}^d \to (\mathbb{R}^d)^*$ and let $\rho$ be a
 measure on $\mathbb{R}^d$. The Stein witness of $\rho$ is the Bochner integral
-$$\phi^*_\rho = \mathbb{E}_{x \sim \rho}[\xi_x] \in \mathcal{H}.$$
+$$\phi^\star_\rho = \mathbb{E}_{x \sim \rho}[\xi_x] \in \mathcal{H}.$$
 ```
 
 {{SVGD.stein_witness | Theorem 2}}
@@ -514,13 +514,13 @@ $$\phi^*_\rho = \mathbb{E}_{x \sim \rho}[\xi_x] \in \mathcal{H}.$$
 ```informal SVGD.stein_witness | Existence of the Stein witness
 Suppose that the standing assumptions hold and that $H_0$ is complete. Let
 $\rho \in \mathcal{P}(\Omega)$. Then,
-$$\forall f \in \mathcal{H}, \quad \mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = \langle f, \phi^*_\rho \rangle_{\mathcal{H}}.$$
+$$\forall f \in \mathcal{H}, \quad \mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = \langle f, \phi^\star_\rho \rangle_{\mathcal{H}}.$$
 ```
 
 ```sketch SVGD.stein_witness
 By [Lemma 4 (iii)](#SVGD.xi_regularity_integrable), $\xi$ is $\rho$-integrable, and the linear form
 $\langle f, \cdot \rangle_{\mathcal{H}}$ commutes with the Bochner integral (`integral_inner`).
-Thus, $\langle f, \phi^*_\rho \rangle_{\mathcal{H}} = \mathbb{E}_{x \sim \rho}[\langle f, \xi_x
+Thus, $\langle f, \phi^\star_\rho \rangle_{\mathcal{H}} = \mathbb{E}_{x \sim \rho}[\langle f, \xi_x
 \rangle_{\mathcal{H}}]$, which is the result by [Lemma 3](#SVGD.stein_feature).
 ```
 
@@ -529,12 +529,12 @@ Thus, $\langle f, \phi^*_\rho \rangle_{\mathcal{H}} = \mathbb{E}_{x \sim \rho}[\
 ```informal SVGD.stein_witness_unique | Uniqueness of the Stein witness
 Under the assumptions of [Theorem 2](#SVGD.stein_witness), let $f' \in \mathcal{H}$ such that
 $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = \langle f, f' \rangle_{\mathcal{H}}$ for every
-$f \in \mathcal{H}$. Then, $f' = \phi^*_\rho$.
+$f \in \mathcal{H}$. Then, $f' = \phi^\star_\rho$.
 ```
 
 ```sketch SVGD.stein_witness_unique
-By [Theorem 2](#SVGD.stein_witness), $\langle f, f' - \phi^*_\rho \rangle_{\mathcal{H}} = 0$ for every
-$f \in \mathcal{H}$. With $f = f' - \phi^*_\rho$, this gives $\|f' - \phi^*_\rho\|_{\mathcal{H}}^2 = 0$.
+By [Theorem 2](#SVGD.stein_witness), $\langle f, f' - \phi^\star_\rho \rangle_{\mathcal{H}} = 0$ for every
+$f \in \mathcal{H}$. With $f = f' - \phi^\star_\rho$, this gives $\|f' - \phi^\star_\rho\|_{\mathcal{H}}^2 = 0$.
 ```
 
 {{SVGD.stein_witness_isMaxOn | Theorem 2 (i)}}
@@ -542,12 +542,12 @@ $f \in \mathcal{H}$. With $f = f' - \phi^*_\rho$, this gives $\|f' - \phi^*_\rho
 ```informal SVGD.stein_witness_isMaxOn | The Stein witness maximizes the violation of Stein's identity
 Under the assumptions of [Theorem 2](#SVGD.stein_witness), on the closed unit ball of
 $\mathcal{H}$, the function $f \mapsto \mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)]$ reaches its
-maximum at $f^* = \phi^*_\rho / \|\phi^*_\rho\|_{\mathcal{H}}$, where $f^* = 0$ if $\phi^*_\rho = 0$.
+maximum at $f^\star = \phi^\star_\rho / \|\phi^\star_\rho\|_{\mathcal{H}}$, where $f^\star = 0$ if $\phi^\star_\rho = 0$.
 ```
 
 ```sketch SVGD.stein_witness_isMaxOn
-By [Theorem 2](#SVGD.stein_witness) and the Cauchy–Schwarz inequality, $\langle f, \phi^*_\rho
-\rangle_{\mathcal{H}} \le \|\phi^*_\rho\|_{\mathcal{H}} = \langle f^*, \phi^*_\rho
+By [Theorem 2](#SVGD.stein_witness) and the Cauchy–Schwarz inequality, $\langle f, \phi^\star_\rho
+\rangle_{\mathcal{H}} \le \|\phi^\star_\rho\|_{\mathcal{H}} = \langle f^\star, \phi^\star_\rho
 \rangle_{\mathcal{H}}$ when $\|f\|_{\mathcal{H}} \le 1$.
 ```
 
@@ -555,13 +555,13 @@ By [Theorem 2](#SVGD.stein_witness) and the Cauchy–Schwarz inequality, $\langl
 
 ```informal SVGD.stein_witness_ksd | The KSD is the squared norm of the Stein witness
 Under the assumptions of [Theorem 2](#SVGD.stein_witness),
-$$\mathfrak{K}(\rho \mid \pi) = \|\phi^*_\rho\|_{\mathcal{H}}^2.$$
+$$\mathfrak{K}(\rho \mid \pi) = \|\phi^\star_\rho\|_{\mathcal{H}}^2.$$
 ```
 
 ```sketch SVGD.stein_witness_ksd
 By [Theorem 2](#SVGD.stein_witness), $\mathfrak{K}(\rho \mid \pi)$ is the supremum of $\langle f,
-\phi^*_\rho \rangle_{\mathcal{H}}^2$ over the closed unit ball. Each term is at most
-$\|\phi^*_\rho\|_{\mathcal{H}}^2$ by the Cauchy–Schwarz inequality, and the term of $f^*$ is equal
+\phi^\star_\rho \rangle_{\mathcal{H}}^2$ over the closed unit ball. Each term is at most
+$\|\phi^\star_\rho\|_{\mathcal{H}}^2$ by the Cauchy–Schwarz inequality, and the term of $f^\star$ is equal
 to it.
 ```
 
@@ -569,19 +569,19 @@ to it.
 
 ```informal SVGD.stein_witness_ksd_eq_integral | The KSD as an expectation
 Under the assumptions of [Theorem 2](#SVGD.stein_witness),
-$$\mathfrak{K}(\rho \mid \pi) = \mathbb{E}_{x \sim \rho}[\mathcal{A}_s (\phi^*_\rho)_\Phi(x)].$$
+$$\mathfrak{K}(\rho \mid \pi) = \mathbb{E}_{x \sim \rho}[\mathcal{A}_s (\phi^\star_\rho)_\Phi(x)].$$
 ```
 
 ```sketch SVGD.stein_witness_ksd_eq_integral
-[Theorem 2](#SVGD.stein_witness) with $f = \phi^*_\rho$ gives
-$\mathbb{E}_{x \sim \rho}[\mathcal{A}_s (\phi^*_\rho)_\Phi(x)] = \|\phi^*_\rho\|_{\mathcal{H}}^2$, which is the KSD by [Theorem 2 (ii)](#SVGD.stein_witness_ksd).
+[Theorem 2](#SVGD.stein_witness) with $f = \phi^\star_\rho$ gives
+$\mathbb{E}_{x \sim \rho}[\mathcal{A}_s (\phi^\star_\rho)_\Phi(x)] = \|\phi^\star_\rho\|_{\mathcal{H}}^2$, which is the KSD by [Theorem 2 (ii)](#SVGD.stein_witness_ksd).
 ```
 
-We call $\phi^*_\rho$ the *Stein witness* of $\rho$, by analogy with the witness function of the
+We call $\phi^\star_\rho$ the *Stein witness* of $\rho$, by analogy with the witness function of the
 maximum mean discrepancy [Gretton2012]. Up to normalization, it is the direction of $\mathcal{H}$
 along which $\rho$ violates Stein's identity the most. As $\|\xi_x\|_{\mathcal{H}} \le B$ on
-$\Omega$, we have that $\|\phi^*_\rho\|_{\mathcal{H}} \le B$ and $\|(\phi^*_\rho)_\Phi(y)\| \le B C$
-for every $y \in \mathbb{R}^d$. The vector field of $\phi^*_\rho$ is thus bounded by a constant that
+$\Omega$, we have that $\|\phi^\star_\rho\|_{\mathcal{H}} \le B$ and $\|(\phi^\star_\rho)_\Phi(y)\| \le B C$
+for every $y \in \mathbb{R}^d$. The vector field of $\phi^\star_\rho$ is thus bounded by a constant that
 does not depend on $\rho$. The figure below shows this vector field in dimension $1$.
 
 ```figure
@@ -589,16 +589,16 @@ figures/stein_witness_1d.svg
 The vector field of the Stein witness on $\Omega = [0, 1]$. **a)** The target density
 $p \propto e^{-3 f}$, with $f(x) = 16 x^2 (1 - x)^2$, whose modes are the endpoints of $\Omega$. The
 density of $\rho$ is a Gaussian of mean $0.5$ and standard deviation $0.25$, restricted to $\Omega$.
-**b)** The field $(\phi^*_\rho)_\Phi$ for the Gaussian kernel
+**b)** The field $(\phi^\star_\rho)_\Phi$ for the Gaussian kernel
 $k_0(x, y) = e^{-(x - y)^2 / (2 \cdot 0.15^2)}$, in red, and for the weighted kernel
 $w(x) w(y) k_0(x, y)$ with $w(x) = x (1 - x)$, in blue. Each field is divided by its maximum absolute
 value on $\Omega$. A positive value moves a particle to the right. **c)** The particles of a regular
-grid of $\Omega$, and their displacements $y \mapsto y + \varepsilon (\phi^*_\rho)_\Phi(y)$ for a
+grid of $\Omega$, and their displacements $y \mapsto y + \varepsilon (\phi^\star_\rho)_\Phi(y)$ for a
 small step $\varepsilon > 0$. The arrows are red when they leave $\Omega$. Both fields move the
-particles toward the modes of $p$. The Gaussian kernel does not satisfy (iv) of Assumption 2, and the
+particles toward the modes of $p$. The Gaussian kernel does not satisfy (iv) of [Assumption 2](#SVGD.KernelAssumption), and the
 particles at $0$ and $1$ leave $\Omega$. With the weighted kernel, the field vanishes at $0$ and $1$,
 and these particles do not move. Outside $\Omega$, $w$ can be modified to be bounded and Lipschitz,
-as Assumption 2 requires, without changing the figure.
+as [Assumption 2](#SVGD.KernelAssumption) requires, without changing the figure.
 ```
 
 As $\mathfrak{K}(\pi \mid \pi) = 0$, the Stein witness of $\pi$ vanishes.
@@ -639,7 +639,7 @@ $0$.
 
 ```sketch SVGD.kl_steepest_descent_ne_top
 [Theorem 1 (ii)](#SVGD.first_variation_ne_top) applies to $v = f_\Phi$, which is continuously
-differentiable, Lipschitz and zero on $\partial \Omega$ by Assumption 2.
+differentiable, Lipschitz and zero on $\partial \Omega$ by [Assumption 2](#SVGD.KernelAssumption).
 ```
 
 {{SVGD.kl_steepest_descent_hasDerivAt | Theorem 3 (i)}}
@@ -647,7 +647,7 @@ differentiable, Lipschitz and zero on $\partial \Omega$ by Assumption 2.
 ```informal SVGD.kl_steepest_descent_hasDerivAt | KL steepest descent
 Under the assumptions of [Theorem 3 (i)](#SVGD.kl_steepest_descent_ne_top), $h_f$ is
 differentiable at $0$, and
-$$h'_f(0) = -\langle f, \phi^*_\rho \rangle_{\mathcal{H}}.$$
+$$h'_f(0) = -\langle f, \phi^\star_\rho \rangle_{\mathcal{H}}.$$
 ```
 
 ```diagram SVGD.kl_steepest_descent_hasDerivAt
@@ -655,11 +655,11 @@ supp: `SVGD.TargetAssumption.ae_mem_of_klDiv_ne_top`
   $\rho \in \mathcal{P}(\Omega)$
 field: step
   $f_\Phi$ is $C^1$, $\|f\|_{\mathcal{H}} K$-Lipschitz, and zero on $\partial \Omega$
-  > By Assumption 2, through $f_\Phi = P_f \circ \Phi$ and $\|P_f\| \le \|f\|_{\mathcal{H}}$.
+  > By [Assumption 2](#SVGD.KernelAssumption), through $f_\Phi = P_f \circ \Phi$ and $\|P_f\| \le \|f\|_{\mathcal{H}}$.
 T1: `SVGD.first_variation` <- field
   $h'_f(0) = -\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)]$
 T2: `SVGD.stein_witness` <- supp
-  $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = \langle f, \phi^*_\rho \rangle_{\mathcal{H}}$
+  $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = \langle f, \phi^\star_\rho \rangle_{\mathcal{H}}$
 goal <- T1, T2
 ```
 
@@ -668,7 +668,7 @@ goal <- T1, T2
 ```informal SVGD.kl_steepest_descent_eq_inner | KL steepest descent
 Under the assumptions of [Theorem 3 (i)](#SVGD.kl_steepest_descent_ne_top), the
 [first variation](#SVGD.klFirstVariation) along $f$ is
-$h'_f(0) = -\langle f, \phi^*_\rho \rangle_{\mathcal{H}}$.
+$h'_f(0) = -\langle f, \phi^\star_\rho \rangle_{\mathcal{H}}$.
 ```
 
 ```sketch SVGD.kl_steepest_descent_eq_inner
@@ -680,12 +680,12 @@ This is [Theorem 3 (i)](#SVGD.kl_steepest_descent_hasDerivAt), as $h_f$ is diffe
 ```informal SVGD.kl_steepest_descent_isMinOn | The Stein witness is the steepest direction
 Under the assumptions of [Theorem 3 (i)](#SVGD.kl_steepest_descent_ne_top), on the closed unit ball
 of $\mathcal{H}$, the function $f \mapsto h'_f(0)$ reaches its minimum at
-$f^* = \phi^*_\rho / \|\phi^*_\rho\|_{\mathcal{H}}$, where $f^* = 0$ if $\phi^*_\rho = 0$.
+$f^\star = \phi^\star_\rho / \|\phi^\star_\rho\|_{\mathcal{H}}$, where $f^\star = 0$ if $\phi^\star_\rho = 0$.
 ```
 
 ```sketch SVGD.kl_steepest_descent_isMinOn
 By [Theorem 3 (i)](#SVGD.kl_steepest_descent_eq_inner), minimizing $h'_f(0)$ amounts to maximizing
-$\langle f, \phi^*_\rho \rangle_{\mathcal{H}}$, which [Theorem 2 (i)](#SVGD.stein_witness_isMaxOn)
+$\langle f, \phi^\star_\rho \rangle_{\mathcal{H}}$, which [Theorem 2 (i)](#SVGD.stein_witness_isMaxOn)
 does.
 ```
 
@@ -693,39 +693,39 @@ does.
 
 ```informal SVGD.kl_steepest_descent_eq | Uniqueness of the steepest direction
 Under the assumptions of [Theorem 3 (i)](#SVGD.kl_steepest_descent_ne_top), suppose that
-$\phi^*_\rho \neq 0$. Let $f$ be in the closed unit ball of $\mathcal{H}$, with
-$h'_f(0) = h'_{f^*}(0)$. Then, $f = f^*$.
+$\phi^\star_\rho \neq 0$. Let $f$ be in the closed unit ball of $\mathcal{H}$, with
+$h'_f(0) = h'_{f^\star}(0)$. Then, $f = f^\star$.
 ```
 
 ```sketch SVGD.kl_steepest_descent_eq
-By [Theorem 3 (i)](#SVGD.kl_steepest_descent_eq_inner), $\langle f, \phi^*_\rho \rangle_{\mathcal{H}} =
-\langle f^*, \phi^*_\rho \rangle_{\mathcal{H}} = \|\phi^*_\rho\|_{\mathcal{H}}$, i.e.
-$\langle f, f^* \rangle_{\mathcal{H}} = 1$. As $\|f^*\|_{\mathcal{H}} = 1$, we have that
-$\|f - f^*\|_{\mathcal{H}}^2 = \|f\|_{\mathcal{H}}^2 - 1 \le 0$.
+By [Theorem 3 (i)](#SVGD.kl_steepest_descent_eq_inner), $\langle f, \phi^\star_\rho \rangle_{\mathcal{H}} =
+\langle f^\star, \phi^\star_\rho \rangle_{\mathcal{H}} = \|\phi^\star_\rho\|_{\mathcal{H}}$, i.e.
+$\langle f, f^\star \rangle_{\mathcal{H}} = 1$. As $\|f^\star\|_{\mathcal{H}} = 1$, we have that
+$\|f - f^\star\|_{\mathcal{H}}^2 = \|f\|_{\mathcal{H}}^2 - 1 \le 0$.
 ```
 
 {{SVGD.kl_steepest_descent_ksd | Theorem 3 (iii)}}
 
 ```informal SVGD.kl_steepest_descent_ksd | The descent rate is the KSD
 Under the assumptions of [Theorem 3 (i)](#SVGD.kl_steepest_descent_ne_top),
-$$h'_{\phi^*_\rho}(0) = -\mathfrak{K}(\rho \mid \pi).$$
+$$h'_{\phi^\star_\rho}(0) = -\mathfrak{K}(\rho \mid \pi).$$
 ```
 
 ```sketch SVGD.kl_steepest_descent_ksd
-[Theorem 3 (i)](#SVGD.kl_steepest_descent_eq_inner) with $f = \phi^*_\rho$ gives
-$h'_f(0) = -\|\phi^*_\rho\|_{\mathcal{H}}^2$, which is $-\mathfrak{K}(\rho \mid \pi)$ by
+[Theorem 3 (i)](#SVGD.kl_steepest_descent_eq_inner) with $f = \phi^\star_\rho$ gives
+$h'_f(0) = -\|\phi^\star_\rho\|_{\mathcal{H}}^2$, which is $-\mathfrak{K}(\rho \mid \pi)$ by
 [Theorem 2 (ii)](#SVGD.stein_witness_ksd).
 ```
 
-Thus, $\phi^*_\rho$ is the optimal direction, within $\mathcal{H}$, to update $\rho$ in order to
+Thus, $\phi^\star_\rho$ is the optimal direction, within $\mathcal{H}$, to update $\rho$ in order to
 decrease the Kullback–Leibler divergence to $\pi$. SVGD iteratively updates $\rho$ in this
 direction, with a small step size $\varepsilon > 0$, i.e.
-$$\rho_{n+1} = (I_d + \varepsilon (\phi^*_{\rho_n})_\Phi)_\# \rho_n, \quad n \in \mathbb{N}.$$
-If $\varepsilon B K < 1$, Lemma 1 shows that every $\rho_n$ stays in $\mathcal{P}(\Omega)$. In
+$$\rho_{n+1} = (I_d + \varepsilon (\phi^\star_{\rho_n})_\Phi)_\# \rho_n, \quad n \in \mathbb{N}.$$
+If $\varepsilon B K < 1$, [Lemma 1](#SVGD.perturbations_of_identity_image) shows that every $\rho_n$ stays in $\mathcal{P}(\Omega)$. In
 practice, $\rho_0$ is the empirical measure of $N$ particles, and each particle $x^j_n$ moves to
-$x^j_n + \varepsilon (\phi^*_{\rho_n})_\Phi(x^j_n)$. With $\rho = \frac{1}{N} \sum_j \delta_{x^j}$,
+$x^j_n + \varepsilon (\phi^\star_{\rho_n})_\Phi(x^j_n)$. With $\rho = \frac{1}{N} \sum_j \delta_{x^j}$,
 we have that
-$$(\phi^*_\rho)_\Phi(y) = \frac{1}{N} \sum_{j=1}^N \big(k(x^j, y) \, s(x^j) + \nabla_x k(x^j, y)\big),$$
+$$(\phi^\star_\rho)_\Phi(y) = \frac{1}{N} \sum_{j=1}^N \big(k(x^j, y) \, s(x^j) + \nabla_x k(x^j, y)\big),$$
 which is the update of [Liu2016SVGD]. The iteration itself is not formalized. The figure below
 shows it on the domain of the first figure, whose boundary has a cusp and two corners.
 
@@ -736,7 +736,7 @@ SVGD with $N = 200$ particles on $\Omega = \{(x, y) \in \mathbb{R}^2 \mid y^2 \l
 $0.12$, restricted to $\Omega$ (gray levels). The kernel is $k(z, z') = w(z) w(z') e^{-\|z - z'\|^2
 / (2 \cdot 0.3^2)}$, with $w(z) = c (z_1^3 - z_2^2)(1 - \|z\|^2)$ and $c \approx 5.38$, so that
 $\max_\Omega w = 1$. The weight $w$ vanishes on $\partial \Omega$. Outside $\Omega$, it can be
-modified to be bounded and Lipschitz, as Assumption 2 requires, without changing the figure. The
+modified to be bounded and Lipschitz, as [Assumption 2](#SVGD.KernelAssumption) requires, without changing the figure. The
 particles start near the cusp and follow the iteration above with $\varepsilon = 0.08$. **Left.**
 The particles at the iterations $n = 0$, $300$ and $3000$. They spread over the two modes of $\pi$,
 and none of them leaves $\Omega$. **Right.** The KSD of the empirical measure $\rho_n$, computed
@@ -756,7 +756,7 @@ and that the particles never leave $\Omega$.
 ```informal SVGD.drift | Drift
 Let $\Phi : \mathbb{R}^d \to H_0$, $s : \mathbb{R}^d \to (\mathbb{R}^d)^*$, and let $\rho$ be a
 measure on $\mathbb{R}^d$. The drift at $x \in \mathbb{R}^d$ is
-$$b(x, \rho) = (\phi^*_\rho)_\Phi(x).$$
+$$b(x, \rho) = (\phi^\star_\rho)_\Phi(x).$$
 It is the velocity of a particle located at $x$, when the particles are distributed according to
 $\rho$.
 ```
@@ -786,7 +786,7 @@ with $\rho_t = (T_t)_\# \rho_0$, the following conditions hold.
 
 (iv) For all $x \in \mathbb{R}^d$ and $t \ge 0$,
 $\frac{d}{dt} T_t(x) = b(T_t(x), \rho_t)$, with a right derivative at $t = 0$, where
-$b(x, \rho) = (\phi^*_\rho)_\Phi(x)$ is the [drift](#SVGD.drift).
+$b(x, \rho) = (\phi^\star_\rho)_\Phi(x)$ is the [drift](#SVGD.drift).
 ```
 
 This equation is not a standard differential equation. The drift $b(\cdot, \rho_t)$ depends on the
@@ -807,17 +807,17 @@ L8: `SVGD.consistent_candidate_bounded_interval`
   from any $\rho \in \mathcal{P}(\Omega)$, a consistent curve on $[0, 1]$
 ind: step <- L8
   by induction, $g_n$ from $\rho_n$, and $\rho_{n+1} = (T^{g_n}_1)_\# \rho_n \in \mathcal{P}(\Omega)$
-  > Lemma 8 with $\rho = \rho_n$ and $a = 1$ gives $g_n$. By Lemma 5 (i), $\rho_{n+1}$ is carried by $\Omega$.
+  > [Lemma 8](#SVGD.consistent_candidate_bounded_interval) with $\rho = \rho_n$ and $a = 1$ gives $g_n$. By [Lemma 5 (i)](#SVGD.positions_image), $\rho_{n+1}$ is carried by $\Omega$.
 glue: step <- ind
   $m(t) = g_n(t - n)$ on $[n, n + 1]$ is a continuous curve in $\mathcal{W}$
-  > The pieces agree at the integers, as $g_n(1) = \phi^*_{\rho_{n+1}} = g_{n+1}(0)$.
+  > The pieces agree at the integers, as $g_n(1) = \phi^\star_{\rho_{n+1}} = g_{n+1}(0)$.
 uniq: `SVGD.positions_unique`
   the positions are unique
 flow: step <- glue, uniq
   $T^m_t = T^{g_n}_{t - n} \circ T^m_n$ and $(T^m_n)_\# \rho_0 = \rho_n$
   > Between the times $n$ and $n + 1$, the particles follow the velocity field of $g_n$.
 cons: step <- flow
-  $m(t) = \phi^*_{(T^m_t)_\# \rho_0}$ for every $t \ge 0$
+  $m(t) = \phi^\star_{(T^m_t)_\# \rho_0}$ for every $t \ge 0$
 L7: `SVGD.consistent_candidate_isSolution` <- glue, cons
   $T_t = T^m_t$ solves the equation
 goal <- L7
@@ -826,7 +826,7 @@ goal <- L7
 Every solution has three properties, proved in [Lemma 9](#SVGD.solution_properties_isHomeomorph).
 Every $T_t$ is a homeomorphism of $\mathbb{R}^d$, i.e. two particles never meet. Every particle that
 starts in $\Omega$ stays in $\Omega$, as the particles located on $\partial \Omega$ do not move. The
-Stein witness $\phi^*_{\rho_t}$ varies continuously in time. Theorem 4 does not claim that the
+Stein witness $\phi^\star_{\rho_t}$ varies continuously in time. [Theorem 4](#SVGD.exists_continuous_time_dynamics) does not claim that the
 solution is unique.
 
 ### Strategy of the proof
@@ -834,11 +834,11 @@ solution is unique.
 The proof breaks the circular dependence in two halves. Suppose first that the drift is given, by a
 *candidate*, i.e. a continuous and bounded curve $m : [0, \infty) \to \mathcal{H}$. At time $t$, it
 gives the velocity $m(t)_\Phi(y)$ to a particle located at $y$. The particles no longer interact,
-and their positions $T^m_t$ solve a standard differential equation (Lemma 5). Conversely, the
+and their positions $T^m_t$ solve a standard differential equation ([Lemma 5](#SVGD.positions_hasDerivAt)). Conversely, the
 positions give a distribution, for which SVGD prescribes a drift. Chaining the two halves gives a
-map $m \mapsto G_{\rho_0}(m)$. A fixed point of this map gives a solution (Lemma 7). On a bounded
-time interval, a fixed point exists by Schauder's theorem (Lemma 8). Gluing the fixed points of the
-intervals $[n, n + 1]$ gives a solution for all times (Theorem 4).
+map $m \mapsto G_{\rho_0}(m)$. A fixed point of this map gives a solution ([Lemma 7](#SVGD.consistent_candidate_isSolution)). On a bounded
+time interval, a fixed point exists by [Schauder's theorem](#SVGD.schauder) ([Lemma 8](#SVGD.consistent_candidate_bounded_interval)). Gluing the fixed points of the
+intervals $[n, n + 1]$ gives a solution for all times ([Theorem 4](#SVGD.exists_continuous_time_dynamics)).
 
 ### From the drift to the positions
 
@@ -910,7 +910,7 @@ $t \in \mathbb{R}$.
 ```diagram SVGD.positions_image
 rest: step
   $m(t)_\Phi(z) = 0$ for $z \in \partial \Omega$
-  > By (iv) of Assumption 2, $\Phi(z) = 0$. Thus, the constant curve equal to $z$ is a solution.
+  > By (iv) of [Assumption 2](#SVGD.KernelAssumption), $\Phi(z) = 0$. Thus, the constant curve equal to $z$ is a solution.
 uniq: step <- rest
   no other trajectory reaches a point of $\partial \Omega$
   > By uniqueness of the solutions, a trajectory through $z \in \partial \Omega$ is the constant curve equal to $z$.
@@ -959,7 +959,7 @@ and $\eta(0) = 0$, and Grönwall's inequality (`dist_le_of_approx_trajectories_O
 ```informal SVGD.fixedPointMap | The map $G_{\rho_0}$
 Let $\Phi : \mathbb{R}^d \to H_0$, $s : \mathbb{R}^d \to (\mathbb{R}^d)^*$, let $\rho_0$ be a measure
 on $\mathbb{R}^d$ and let $m : \mathbb{R} \to \mathcal{H}$. The curve $G_{\rho_0}(m)$ is
-$$G_{\rho_0}(m)(t) = \phi^*_{(T^m_t)_\# \rho_0}, \quad t \in \mathbb{R}.$$
+$$G_{\rho_0}(m)(t) = \phi^\star_{(T^m_t)_\# \rho_0}, \quad t \in \mathbb{R}.$$
 It is the drift that SVGD prescribes for the positions that $m$ produces.
 ```
 
@@ -967,7 +967,7 @@ It is the drift that SVGD prescribes for the positions that $m$ produces.
 
 ```informal SVGD.IsConsistent | Consistent candidate
 A curve $m : \mathbb{R} \to \mathcal{H}$ is consistent if it solves the fixed-point equation
-$$\forall t \ge 0, \quad m(t) = G_{\rho_0}(m)(t) = \phi^*_{(T^m_t)_\# \rho_0}.$$
+$$\forall t \ge 0, \quad m(t) = G_{\rho_0}(m)(t) = \phi^\star_{(T^m_t)_\# \rho_0}.$$
 ```
 
 The curve $m$ appears on both sides, as the right-hand side depends on $m$ through the positions.
@@ -1010,11 +1010,11 @@ $\mathcal{W}$.
 
 ```informal SVGD.witness_set_steinWitness_mem | Set of the Stein witnesses, membership
 Suppose that the standing assumptions hold and that $H_0$ is complete. Let
-$\rho \in \mathcal{P}(\Omega)$. Then, $\phi^*_\rho \in \mathcal{W}$.
+$\rho \in \mathcal{P}(\Omega)$. Then, $\phi^\star_\rho \in \mathcal{W}$.
 ```
 
 ```sketch SVGD.witness_set_steinWitness_mem
-$\phi^*_\rho = \mathbb{E}_{x \sim \rho}[\xi_x]$, and $\xi_x \in \mathcal{W}$ for $\rho$-almost every
+$\phi^\star_\rho = \mathbb{E}_{x \sim \rho}[\xi_x]$, and $\xi_x \in \mathcal{W}$ for $\rho$-almost every
 $x$. The mean of a function with values in a closed convex set lies in this set
 (`Convex.integral_mem`).
 ```
@@ -1030,7 +1030,7 @@ with values in $\mathcal{W}$, and consistent. Then, the maps $T_t = T^m_t$ solve
 
 ```sketch SVGD.consistent_candidate_isSolution
 By [Lemma 6](#SVGD.witness_set_norm_le), $m$ is bounded by $B$, and [Lemma 5](#SVGD.positions_image)
-keeps the particles in $\Omega$. As $m(t) = \phi^*_{\rho_t}$, the equation of Lemma 5 is the
+keeps the particles in $\Omega$. As $m(t) = \phi^\star_{\rho_t}$, the equation of [Lemma 5](#SVGD.positions_hasDerivAt) is the
 [continuous-time SVGD equation](#SVGD.IsSolution).
 ```
 
@@ -1038,7 +1038,7 @@ keeps the particles in $\Omega$. As $m(t) = \phi^*_{\rho_t}$, the equation of Le
 
 Let $\omega(r) = \sup \{\|\xi_x - \xi_y\|_{\mathcal{H}} \mid x, y \in \Omega, \|x - y\| \le r\}$ be
 the [modulus of continuity](#modulusOfContinuityOn) of the Stein feature on $\Omega$. It is
-nondecreasing, and $\omega(r) \to 0$ as $r \to 0$, by Lemma 4 (i). The next estimate controls how
+nondecreasing, and $\omega(r) \to 0$ as $r \to 0$, by [Lemma 4 (i)](#SVGD.xi_regularity_uniformContinuousOn). The next estimate controls how
 much the Stein witness changes when the particles are moved.
 
 {{SVGD.dist_steinWitness_map_le | Estimate}}
@@ -1048,11 +1048,11 @@ Suppose that the standing assumptions hold. Let $\rho$ be a probability measure 
 and let $\psi_1, \psi_2 : \mathbb{R}^d \to \mathbb{R}^d$ be $\rho$-almost everywhere measurable, with
 $\psi_1(x), \psi_2(x) \in \Omega$ and $\|\psi_1(x) - \psi_2(x)\| \le r$ for $\rho$-almost every $x$.
 Then,
-$$\|\phi^*_{(\psi_1)_\# \rho} - \phi^*_{(\psi_2)_\# \rho}\|_{\mathcal{H}} \le \omega(r).$$
+$$\|\phi^\star_{(\psi_1)_\# \rho} - \phi^\star_{(\psi_2)_\# \rho}\|_{\mathcal{H}} \le \omega(r).$$
 ```
 
 ```sketch SVGD.dist_steinWitness_map_le
-By the change of variables formula, $\phi^*_{(\psi_k)_\# \rho} = \mathbb{E}_{x \sim
+By the change of variables formula, $\phi^\star_{(\psi_k)_\# \rho} = \mathbb{E}_{x \sim
 \rho}[\xi_{\psi_k(x)}]$, and the norm of a mean is at most the mean of the norms, each bounded by
 $\omega(r)$.
 ```
@@ -1079,7 +1079,7 @@ completeness is not needed.
 Suppose that the standing assumptions hold and that $H_0$ is complete. Let
 $\rho \in \mathcal{P}(\Omega)$ and $a > 0$. Then, there exists a continuous curve
 $g : [0, a] \to \mathcal{W}$ such that
-$$\forall t \in [0, a], \quad g(t) = \phi^*_{(T^{\bar g}_t)_\# \rho},$$
+$$\forall t \in [0, a], \quad g(t) = \phi^\star_{(T^{\bar g}_t)_\# \rho},$$
 where $\bar g$ extends $g$ to $\mathbb{R}$ by $g(0)$ before $0$ and by $g(a)$ after $a$.
 ```
 
@@ -1087,7 +1087,7 @@ where $\bar g$ extends $g$ to $\mathbb{R}$ by $g(0)$ before $0$ and by $g(a)$ af
 speed: `SVGD.positions_dist_le`
   the particles move at speed at most $B C$
 est: `SVGD.dist_steinWitness_map_le`
-  moving the particles by $r$ changes $\phi^*$ by $\omega(r)$
+  moving the particles by $r$ changes $\phi^\star$ by $\omega(r)$
 close: `SVGD.positions_dist_le_of_dist_le`
   close curves give close positions
 W: `SVGD.witness_set_isCompact`
@@ -1097,7 +1097,7 @@ Gamma: Arzelà–Ascoli theorem `BoundedContinuousFunction.arzela_ascoli₂` <- 
   > $\Gamma$ is the set of the continuous curves $g : [0, a] \to \mathcal{W}$ with $\|g(t) - g(t')\|_{\mathcal{H}} \le \omega(B C |t - t'|)$. Its curves take their values in the compact set $\mathcal{W}$ and are equicontinuous, as $\omega(r) \to 0$ as $r \to 0$.
 into: step <- speed, est, W
   $G(\Gamma) \subseteq \Gamma$
-  > $G g(t) \in \mathcal{W}$ by Lemma 6. Between $t$ and $t'$, the particles move by at most $B C |t - t'|$, so that $\|G g(t) - G g(t')\|_{\mathcal{H}} \le \omega(B C |t - t'|)$.
+  > $G g(t) \in \mathcal{W}$ by [Lemma 6](#SVGD.witness_set_steinWitness_mem). Between $t$ and $t'$, the particles move by at most $B C |t - t'|$, so that $\|G g(t) - G g(t')\|_{\mathcal{H}} \le \omega(B C |t - t'|)$.
 cont: step <- close, est
   $G$ is continuous on $\Gamma$
   > $\|G g - G g'\|_\infty \le \omega(a C e^{B K a} \|g - g'\|_\infty)$, and $\omega(r) \to 0$ as $r \to 0$.
@@ -1108,15 +1108,15 @@ goal <- fix
 
 ### Properties of the solutions
 
-Every solution, and not only the one of Theorem 4, has the following properties. Once a solution is
-fixed, its Stein witnesses form a fixed curve, and Lemma 5 applies to it.
+Every solution, and not only the one of [Theorem 4](#SVGD.exists_continuous_time_dynamics), has the following properties. Once a solution is
+fixed, its Stein witnesses form a fixed curve, and [Lemma 5](#SVGD.positions_hasDerivAt) applies to it.
 
 {{SVGD.witnessCurve | Definition}}
 
 ```informal SVGD.witnessCurve | Curve of the Stein witnesses
 Let $(T_t)_{t \ge 0}$ be a family of maps from $\mathbb{R}^d$ to $\mathbb{R}^d$, let $\rho_0$ be a
 measure on $\mathbb{R}^d$ and let $\rho_t = (T_t)_\# \rho_0$. The curve of the Stein witnesses is
-$m(t) = \phi^*_{\rho_t}$ for $t \ge 0$, extended to negative times by $m(0)$.
+$m(t) = \phi^\star_{\rho_t}$ for $t \ge 0$, extended to negative times by $m(0)$.
 ```
 
 {{SVGD.solution_properties_dist_le | Lemma 9 (i)}}
@@ -1131,7 +1131,7 @@ $$\forall t, t' \ge 0, \quad \|m(t) - m(t')\|_{\mathcal{H}} \le \omega(B C |t - 
 
 ```sketch SVGD.solution_properties_dist_le
 As every Stein witness is bounded by $B$, the particles move at speed at most $B C$, i.e.
-$\|T_t(x) - T_{t'}(x)\| \le B C |t - t'|$. As $m(t) = \phi^*_{(T_t)_\# \rho_0}$, the
+$\|T_t(x) - T_{t'}(x)\| \le B C |t - t'|$. As $m(t) = \phi^\star_{(T_t)_\# \rho_0}$, the
 [witness estimate](#SVGD.dist_steinWitness_map_le) with the maps $T_t$ and $T_{t'}$ concludes.
 ```
 
@@ -1143,7 +1143,7 @@ continuous on $\mathbb{R}$.
 ```
 
 ```sketch SVGD.solution_properties_continuous
-By [Lemma 9 (i)](#SVGD.solution_properties_dist_le) with the bound $B$ of Lemma 4 (ii), as
+By [Lemma 9 (i)](#SVGD.solution_properties_dist_le) with the bound $B$ of [Lemma 4 (ii)](#SVGD.xi_regularity_exists_bound), as
 $\omega(r) \to 0$ as $r \to 0$.
 ```
 
@@ -1155,7 +1155,7 @@ $t \ge 0$.
 ```
 
 ```sketch SVGD.solution_properties_eq_positions
-$t \mapsto T_t(x)$ solves the equation of Lemma 5 for the fixed curve $m$, which is continuous and
+$t \mapsto T_t(x)$ solves the equation of [Lemma 5](#SVGD.positions_hasDerivAt) for the fixed curve $m$, which is continuous and
 bounded by $B$, so it is $T^m_t(x)$ by [uniqueness](#SVGD.positions_unique). This does not use any
 uniqueness of the solution itself.
 ```
@@ -1191,13 +1191,13 @@ $z \in \partial \Omega$ and $t \ge 0$.
 ```
 
 ```sketch SVGD.solution_properties_boundary
-As $\Phi(z) = 0$, the constant curve equal to $z$ solves the equation of Lemma 5, so it is
+As $\Phi(z) = 0$, the constant curve equal to $z$ solves the equation of [Lemma 5](#SVGD.positions_hasDerivAt), so it is
 $t \mapsto T_t(z)$ by [uniqueness](#SVGD.positions_unique).
 ```
 
 ## The time derivative of the Kullback–Leibler divergence
 
-By Theorem 3, the derivative of the divergence in the direction of the Stein witness is
+By [Theorem 3](#SVGD.kl_steepest_descent_ksd), the derivative of the divergence in the direction of the Stein witness is
 $-\mathfrak{K}(\rho \mid \pi)$. In continuous time, the particles follow the Stein witness of their
 distribution at every time. Thus, the divergence decreases at rate $\mathfrak{K}(\rho_t \mid \pi)$.
 
@@ -1224,7 +1224,7 @@ L10d: `SVGD.jacobian_hasDerivWithinAt`
   $\partial_t \log J_t(x) = \operatorname{div} v_t(T_t(x))$
 der: step <- L10d, L9
   $\partial_t \ell(t, x) = \mathcal{A}_s v_t(T_t(x))$
-  > Here, $v_t = (\phi^*_{\rho_t})_\Phi$ is the velocity field at time $t$. On $\Omega^\circ$, which $T_t$ preserves, by the chain rule. On $\partial \Omega$, $x$ is at rest by [Lemma 9 (iv)](#SVGD.solution_properties_boundary) and $v_t(x) = 0$, so that both sides vanish.
+  > Here, $v_t = (\phi^\star_{\rho_t})_\Phi$ is the velocity field at time $t$. On $\Omega^\circ$, which $T_t$ preserves, by the chain rule. On $\partial \Omega$, $x$ is at rest by [Lemma 9 (iv)](#SVGD.solution_properties_boundary) and $v_t(x) = 0$, so that both sides vanish.
 leib: Leibniz integral rule `hasDerivAt_integral_of_dominated_loc_of_deriv_le` [Folland1999] <- L2, der
   $\frac{d}{dt} \mathrm{KL}(\rho_t \,\|\, \pi) = -\mathbb{E}_{x \sim \rho_0}[\mathcal{A}_s v_t(T_t(x))]$
   > The derivative of $\ell$ is bounded by $M_s B C + d B K$, uniformly in $t$ and $x$.
@@ -1263,7 +1263,7 @@ The derivative $-\mathfrak{K}(\rho_t \mid \pi)$ is nonpositive, and the mean val
 
 The derivation of [Liu2017] uses the continuity equation satisfied by the density of $\rho_t$. The
 proof above follows the particles instead. It never differentiates the density of $\rho_t$, and it
-needs no regularity of $\partial \Omega$. It writes $\mathrm{KL}(\rho_t \,\|\, \pi)$ with Lemma 2,
+needs no regularity of $\partial \Omega$. It writes $\mathrm{KL}(\rho_t \,\|\, \pi)$ with [Lemma 2](#SVGD.transport_kl),
 as an integral against the fixed measure $\rho_0$, and differentiates the integrand along the
 trajectories. The Jacobian determinant $J_t(x) = \det DT_t(x)$ of $T_t$ is studied first. Let
 $v_t = b(\cdot, \rho_t)$ be the velocity field at time $t$.
@@ -1305,7 +1305,7 @@ with a right derivative at $t = 0$.
 
 ```diagram SVGD.jacobian_hasDerivWithinAt
 m: `SVGD.solution_properties_continuous`
-  $t \mapsto \phi^*_{\rho_t}$ is continuous
+  $t \mapsto \phi^\star_{\rho_t}$ is continuous
 joint: step <- m
   $Dv_t(y)$ is continuous in $(t, y)$
   > $Dv_t(y) = P_{m(t)} \circ D\Phi(y)$, and $m$ and $D\Phi$ are continuous.
@@ -1350,24 +1350,24 @@ the compact metric space $\Omega$ [Billingsley1999].
 
 ```informal SVGD.ksd_eq_zero_iff | Zero KSD
 Suppose that the standing assumptions hold and that $H_0$ is complete. Let
-$\rho \in \mathcal{P}(\Omega)$. Then, $\mathfrak{K}(\rho \mid \pi) = 0 \iff \phi^*_\rho = 0$.
+$\rho \in \mathcal{P}(\Omega)$. Then, $\mathfrak{K}(\rho \mid \pi) = 0 \iff \phi^\star_\rho = 0$.
 ```
 
 ```sketch SVGD.ksd_eq_zero_iff
 By [Theorem 2 (ii)](#SVGD.stein_witness_ksd), $\mathfrak{K}(\rho \mid \pi) =
-\|\phi^*_\rho\|_{\mathcal{H}}^2$.
+\|\phi^\star_\rho\|_{\mathcal{H}}^2$.
 ```
 
 {{SVGD.steinWitness_eq_zero_iff | Property}}
 
 ```informal SVGD.steinWitness_eq_zero_iff | Zero KSD
 Under the assumptions of the [Property above](#SVGD.ksd_eq_zero_iff),
-$$\phi^*_\rho = 0 \iff \forall f \in \mathcal{H}, \quad \mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = 0.$$
+$$\phi^\star_\rho = 0 \iff \forall f \in \mathcal{H}, \quad \mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = 0.$$
 ```
 
 ```sketch SVGD.steinWitness_eq_zero_iff
 By [Theorem 2](#SVGD.stein_witness), $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = \langle f,
-\phi^*_\rho \rangle_{\mathcal{H}}$, and the converse takes $f = \phi^*_\rho$.
+\phi^\star_\rho \rangle_{\mathcal{H}}$, and the converse takes $f = \phi^\star_\rho$.
 ```
 
 Thus, the KSD of $\rho$ vanishes if and only if $\rho$ satisfies Stein's identity for every
@@ -1438,7 +1438,7 @@ $\mathfrak{K}(\rho \mid \pi) = 0 \iff \rho = \pi$.
 ```diagram SVGD.ksd_vanishes_only_at_target
 zero: `SVGD.steinWitness_eq_zero_iff`
   $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = 0$ for every $f \in \mathcal{H}$
-  > As $\mathfrak{K}(\rho \mid \pi) = \|\phi^*_\rho\|_{\mathcal{H}}^2$, the KSD vanishes if and only if $\phi^*_\rho = 0$, i.e. if and only if this holds.
+  > As $\mathfrak{K}(\rho \mid \pi) = \|\phi^\star_\rho\|_{\mathcal{H}}^2$, the KSD vanishes if and only if $\phi^\star_\rho = 0$, i.e. if and only if this holds.
 mean: `SVGD.isSteinUniversal_iff_mean`
   $g - \mathbb{E}_\pi[g]$ is a uniform limit on $\Omega$ of functions $\mathcal{A}_s f_\Phi$
 eq: step <- zero, mean
@@ -1480,22 +1480,22 @@ P1: `SVGD.ksd_vanishes_only_at_target` <- L13
 goal <- crit, P1
 ```
 
-For the particles, Theorem 7 states that the average of $g$ over the positions at time $t$,
+For the particles, [Theorem 7](#SVGD.convergence_to_target) states that the average of $g$ over the positions at time $t$,
 $\mathbb{E}_{x \sim \rho_0}[g(T_t(x))]$, tends to its average under $\pi$. It has four limitations.
 It gives no rate of convergence. It concerns the continuous-time dynamics, and not the iteration of
 SVGD. The assumption $\mathrm{KL}(\rho_0 \,\|\, \pi) < \infty$ excludes the empirical measures of
 finitely many particles. Finally, it assumes that the kernel is Stein-universal.
 
-The proof has three steps. First, $\mathfrak{K}(\rho_t \mid \pi) \to 0$ (Corollary 2). This does
+The proof has three steps. First, $\mathfrak{K}(\rho_t \mid \pi) \to 0$ ([Corollary 2](#SVGD.ksd_convergence)). This does
 not follow from the convergence of the divergence alone, as a function can converge while its
 derivative keeps oscillating. The uniform continuity of the KSD excludes these oscillations, by
-Barbalat's lemma. Second, the limit points of $\rho_t$ have a zero KSD (Lemma 13). Third, they are
-equal to $\pi$ (Proposition 1). Only the last step uses the Stein-universality of the kernel.
+[Barbalat's lemma](#SVGD.barbalat). Second, the limit points of $\rho_t$ have a zero KSD ([Lemma 13](#SVGD.limit_points_ksd_eq_zero)). Third, they are
+equal to $\pi$ ([Proposition 1](#SVGD.ksd_vanishes_only_at_target)). Only the last step uses the Stein-universality of the kernel.
 
 ### The KSD tends to zero
 
 The figure below shows a function that converges while its derivative does not tend to $0$.
-Barbalat's lemma states that uniform continuity excludes this behavior.
+[Barbalat's lemma](#SVGD.barbalat) states that uniform continuity excludes this behavior.
 
 ```figure
 figures/converging_spikes.svg
@@ -1534,9 +1534,9 @@ $$\forall t, t' \ge 0, \quad |\mathfrak{K}(\rho_t \mid \pi) - \mathfrak{K}(\rho_
 ```
 
 ```sketch SVGD.ksd_uniform_continuity_le
-By [Theorem 2 (ii)](#SVGD.stein_witness_ksd), the difference is $(\|\phi^*_{\rho_t}\| +
-\|\phi^*_{\rho_{t'}}\|) \, \big| \|\phi^*_{\rho_t}\| - \|\phi^*_{\rho_{t'}}\| \big| \le 2 B \,
-\|\phi^*_{\rho_t} - \phi^*_{\rho_{t'}}\|$, and [Lemma 9 (i)](#SVGD.solution_properties_dist_le)
+By [Theorem 2 (ii)](#SVGD.stein_witness_ksd), the difference is $(\|\phi^\star_{\rho_t}\| +
+\|\phi^\star_{\rho_{t'}}\|) \, \big| \|\phi^\star_{\rho_t}\| - \|\phi^\star_{\rho_{t'}}\| \big| \le 2 B \,
+\|\phi^\star_{\rho_t} - \phi^\star_{\rho_{t'}}\|$, and [Lemma 9 (i)](#SVGD.solution_properties_dist_le)
 concludes.
 ```
 
@@ -1548,7 +1548,7 @@ $t \mapsto \mathfrak{K}(\rho_t \mid \pi)$ is uniformly continuous on $[0, \infty
 ```
 
 ```sketch SVGD.ksd_uniform_continuity
-By [Lemma 12](#SVGD.ksd_uniform_continuity_le), with the bound $B$ of Lemma 4 (ii), as
+By [Lemma 12](#SVGD.ksd_uniform_continuity_le), with the bound $B$ of [Lemma 4 (ii)](#SVGD.xi_regularity_exists_bound), as
 $\omega(r) \to 0$ as $r \to 0$.
 ```
 
@@ -1574,7 +1574,7 @@ bar: `SVGD.barbalat` <- ftc, L12
 goal <- bar
 ```
 
-As $\mathfrak{K}(\rho_t \mid \pi) = \|\phi^*_{\rho_t}\|_{\mathcal{H}}^2$, the velocity of the
+As $\mathfrak{K}(\rho_t \mid \pi) = \|\phi^\star_{\rho_t}\|_{\mathcal{H}}^2$, the velocity of the
 particles tends to $0$, uniformly in space. This does not yet show that $\rho_t$ converges.
 
 ### Limit points of the dynamics
@@ -1594,9 +1594,9 @@ For $f$ in the closed unit ball, $\mathbb{E}_{\rho_{t_n}}[\mathcal{A}_s f_\Phi]^
 $\mathcal{A}_s f_\Phi \in C^0(\Omega)$, so $\mathbb{E}_{\rho_\infty}[\mathcal{A}_s f_\Phi] = 0$.
 ```
 
-The statement of Lemma 13 does not assume that $\rho_\infty \in \mathcal{P}(\Omega)$. This
+The statement of [Lemma 13](#SVGD.limit_points_ksd_eq_zero) does not assume that $\rho_\infty \in \mathcal{P}(\Omega)$. This
 hypothesis is not needed, as the weak convergence is given by its definition on the integrals, and
-as an integral is always defined in Lean. Theorem 7 applies the lemma to a limit that lies in
+as an integral is always defined in Lean. [Theorem 7](#SVGD.convergence_to_target) applies the lemma to a limit that lies in
 $\mathcal{P}(\Omega)$.
 
 ```informal 𝓗[d, H₀] | The space $\mathcal{H}$
@@ -1647,6 +1647,6 @@ $f_\Phi(y) = (f_1(y), \dots, f_d(y))$ by the reproducing property.
 ```informal SVGD.trajectory | The trajectories
 Let $\Phi : \mathbb{R}^d \to H_0$, let $m : \mathbb{R} \to \mathcal{H}$ be a curve, $s \in \mathbb{R}$
 and $x \in \mathbb{R}^d$. The trajectory of $m$ through $x$ at time $s$ is
-$\operatorname{sol}_v(s, x)$, where $v(t, y) = m(t)_\Phi(y)$. The positions of Lemma 5 are
+$\operatorname{sol}_v(s, x)$, where $v(t, y) = m(t)_\Phi(y)$. The positions of [Lemma 5](#SVGD.positions_hasDerivAt) are
 $T^m_t(x) = \operatorname{sol}_v(0, x)(t)$.
 ```

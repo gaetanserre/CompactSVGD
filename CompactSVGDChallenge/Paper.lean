@@ -50,7 +50,7 @@ statements are recalled here by `example`s proved by `rfl`.
 | `𝒜_s v` | `ProbabilityTheory.steinOperator s v` |
 | `Φ`, `H₀`, `𝓗 = H₀ᵈ`, `f_Φ` | `Φ`, `H₀`, `𝓗[d, H₀]`, `toVectorField Φ f` |
 | `𝔎(ρ ∣ π)` | `𝔎[Φ, s] ρ`, i.e. `SVGD.kernelSteinDiscrepancy Φ s ρ` |
-| `ξ_x`, `φ*_ρ`, `b(x, ρ)` | `steinFeature Φ s x`, `steinWitness Φ s ρ`, `drift Φ s ρ x` |
+| `ξ_x`, `ϕ⋆_ρ`, `b(x, ρ)` | `steinFeature Φ s x`, `steinWitness Φ s ρ`, `drift Φ s ρ x` |
 | `h'_f(0)` | `SVGD.klFirstVariation Φ π ρ f` |
 | `(T_t)_{t ≥ 0}` solves the continuous-time SVGD equation | `SVGD.IsSolution Φ s Ω ρ₀ T` |
 | `T^m_t(x)`, for a candidate `m` | `trajectory Φ m 0 x t` |
@@ -412,7 +412,7 @@ theorem xi_regularity_integrable [IsProbabilityMeasure ρ] (hρ : ∀ᵐ x ∂ρ
 
 end XiRegularity
 
-/-- The **Stein witness** `φ*_ρ = E_{x ∼ ρ}[ξ_x]` of `ρ`, a Bochner integral in `𝓗`
+/-- The **Stein witness** `ϕ⋆_ρ = E_{x ∼ ρ}[ξ_x]` of `ρ`, a Bochner integral in `𝓗`
 (Theorem 2). -/
 def steinWitness (Φ : EuclideanSpace ℝ (Fin d) → H₀)
     (s : EuclideanSpace ℝ (Fin d) → StrongDual ℝ (EuclideanSpace ℝ (Fin d)))
@@ -426,12 +426,12 @@ variable [CompleteSpace H₀] (hS : StandingAssumptions Ω π p s Φ K C) [IsPro
 include hS hρ
 
 /-- **Theorem 2 (Stein witness)**, existence. Suppose that the standing assumptions hold, and let
-`ρ ∈ 𝒫(Ω)`. Then, `E_{x ∼ ρ}[𝒜_s f_Φ(x)] = ⟪f, φ*_ρ⟫_𝓗` for every `f ∈ 𝓗`. -/
+`ρ ∈ 𝒫(Ω)`. Then, `E_{x ∼ ρ}[𝒜_s f_Φ(x)] = ⟪f, ϕ⋆_ρ⟫_𝓗` for every `f ∈ 𝓗`. -/
 theorem stein_witness (f : 𝓗[d, H₀]) :
     ∫ x, steinOperator s (toVectorField Φ f) x ∂ρ = ⟪f, steinWitness Φ s ρ⟫ :=
   sorry
 
-/-- **Theorem 2 (Stein witness)**, uniqueness. Under the same assumptions, `φ*_ρ` is the only
+/-- **Theorem 2 (Stein witness)**, uniqueness. Under the same assumptions, `ϕ⋆_ρ` is the only
 `f' ∈ 𝓗` such that `E_{x ∼ ρ}[𝒜_s f_Φ(x)] = ⟪f, f'⟫_𝓗` for every `f ∈ 𝓗`. -/
 theorem stein_witness_unique {f' : 𝓗[d, H₀]}
     (hf' : ∀ f, ∫ x, steinOperator s (toVectorField Φ f) x ∂ρ = ⟪f, f'⟫) :
@@ -439,18 +439,18 @@ theorem stein_witness_unique {f' : 𝓗[d, H₀]}
   sorry
 
 /-- **Theorem 2 (Stein witness)**, (i). On the closed unit ball of `𝓗`, the function
-`f ↦ E_{x ∼ ρ}[𝒜_s f_Φ(x)]` reaches its maximum at `f* = φ*_ρ / ‖φ*_ρ‖_𝓗`, which is `0` when
-`φ*_ρ = 0`. -/
+`f ↦ E_{x ∼ ρ}[𝒜_s f_Φ(x)]` reaches its maximum at `f⋆ = ϕ⋆_ρ / ‖ϕ⋆_ρ‖_𝓗`, which is `0` when
+`ϕ⋆_ρ = 0`. -/
 theorem stein_witness_isMaxOn :
     IsMaxOn (fun f : 𝓗[d, H₀] ↦ ∫ x, steinOperator s (toVectorField Φ f) x ∂ρ)
       (closedBall 0 1) (‖steinWitness Φ s ρ‖⁻¹ • steinWitness Φ s ρ) :=
   sorry
 
-/-- **Theorem 2 (Stein witness)**, (ii). `𝔎(ρ ∣ π) = ‖φ*_ρ‖²_𝓗`. -/
+/-- **Theorem 2 (Stein witness)**, (ii). `𝔎(ρ ∣ π) = ‖ϕ⋆_ρ‖²_𝓗`. -/
 theorem stein_witness_ksd : 𝔎[Φ, s] ρ = ‖steinWitness Φ s ρ‖ ^ 2 :=
   sorry
 
-/-- **Theorem 2 (Stein witness)**, (ii). `𝔎(ρ ∣ π) = E_{x ∼ ρ}[𝒜_s (φ*_ρ)_Φ(x)]`. -/
+/-- **Theorem 2 (Stein witness)**, (ii). `𝔎(ρ ∣ π) = E_{x ∼ ρ}[𝒜_s (ϕ⋆_ρ)_Φ(x)]`. -/
 theorem stein_witness_ksd_eq_integral :
     𝔎[Φ, s] ρ = ∫ x, steinOperator s (toVectorField Φ (steinWitness Φ s ρ)) x ∂ρ :=
   sorry
@@ -463,12 +463,12 @@ theorem sq_integral_steinOperator_le_ksd {f : 𝓗[d, H₀]} (hf : ‖f‖ ≤ 1
 
 end SteinWitness
 
-/-- `‖φ*_ρ‖_𝓗 ≤ B` for `ρ ∈ 𝒫(Ω)`, where `B` bounds `‖ξ_x‖_𝓗` on `Ω`. -/
+/-- `‖ϕ⋆_ρ‖_𝓗 ≤ B` for `ρ ∈ 𝒫(Ω)`, where `B` bounds `‖ξ_x‖_𝓗` on `Ω`. -/
 theorem norm_steinWitness_le (hB : ∀ x ∈ Ω, ‖steinFeature Φ s x‖ ≤ B)
     [IsProbabilityMeasure ρ] (hρ : ∀ᵐ x ∂ρ, x ∈ Ω) : ‖steinWitness Φ s ρ‖ ≤ B :=
   sorry
 
-/-- `‖(φ*_ρ)_Φ(y)‖ ≤ B C` for `ρ ∈ 𝒫(Ω)` and `y ∈ ℝᵈ`. -/
+/-- `‖(ϕ⋆_ρ)_Φ(y)‖ ≤ B C` for `ρ ∈ 𝒫(Ω)` and `y ∈ ℝᵈ`. -/
 theorem norm_toVectorField_steinWitness_le (hS : StandingAssumptions Ω π p s Φ K C)
     (hB : ∀ x ∈ Ω, ‖steinFeature Φ s x‖ ≤ B) [IsProbabilityMeasure ρ] (hρ : ∀ᵐ x ∂ρ, x ∈ Ω)
     (y : EuclideanSpace ℝ (Fin d)) : ‖toVectorField Φ (steinWitness Φ s ρ) y‖ ≤ B * C :=
@@ -502,25 +502,25 @@ theorem kl_steepest_descent_ne_top (f : 𝓗[d, H₀]) :
   sorry
 
 /-- **Theorem 3 (KL steepest descent)**, (i). For every `f ∈ 𝓗`, `h_f` is differentiable at `0`,
-and `h'_f(0) = -⟪f, φ*_ρ⟫_𝓗`. -/
+and `h'_f(0) = -⟪f, ϕ⋆_ρ⟫_𝓗`. -/
 theorem kl_steepest_descent_hasDerivAt (f : 𝓗[d, H₀]) :
     HasDerivAt (fun ε : ℝ ↦ (klDiv (ρ.map fun x ↦ x + ε • toVectorField Φ f x) π).toReal)
       (-⟪f, steinWitness Φ s ρ⟫) 0 :=
   sorry
 
-/-- **Theorem 3 (KL steepest descent)**, (i), as the first variation `h'_f(0) = -⟪f, φ*_ρ⟫_𝓗`. -/
+/-- **Theorem 3 (KL steepest descent)**, (i), as the first variation `h'_f(0) = -⟪f, ϕ⋆_ρ⟫_𝓗`. -/
 theorem kl_steepest_descent_eq_inner (f : 𝓗[d, H₀]) :
     klFirstVariation Φ π ρ f = -⟪f, steinWitness Φ s ρ⟫ :=
   sorry
 
 /-- **Theorem 3 (KL steepest descent)**, (ii). On the closed unit ball of `𝓗`, `f ↦ h'_f(0)`
-reaches its minimum at `f* = φ*_ρ / ‖φ*_ρ‖_𝓗`, which is `0` when `φ*_ρ = 0`. -/
+reaches its minimum at `f⋆ = ϕ⋆_ρ / ‖ϕ⋆_ρ‖_𝓗`, which is `0` when `ϕ⋆_ρ = 0`. -/
 theorem kl_steepest_descent_isMinOn :
     IsMinOn (klFirstVariation Φ π ρ) (closedBall 0 1)
       (‖steinWitness Φ s ρ‖⁻¹ • steinWitness Φ s ρ) :=
   sorry
 
-/-- **Theorem 3 (KL steepest descent)**, (ii), uniqueness. If `φ*_ρ ≠ 0`, then `f*` is the only
+/-- **Theorem 3 (KL steepest descent)**, (ii), uniqueness. If `ϕ⋆_ρ ≠ 0`, then `f⋆` is the only
 minimizer of `f ↦ h'_f(0)` on the closed unit ball of `𝓗`. -/
 theorem kl_steepest_descent_eq (hφ : steinWitness Φ s ρ ≠ 0) {f : 𝓗[d, H₀]}
     (hf : f ∈ closedBall 0 1)
@@ -529,7 +529,7 @@ theorem kl_steepest_descent_eq (hφ : steinWitness Φ s ρ ≠ 0) {f : 𝓗[d, H
     f = ‖steinWitness Φ s ρ‖⁻¹ • steinWitness Φ s ρ :=
   sorry
 
-/-- **Theorem 3 (KL steepest descent)**, (iii). `h'_{φ*_ρ}(0) = -𝔎(ρ ∣ π)`. -/
+/-- **Theorem 3 (KL steepest descent)**, (iii). `h'_{ϕ⋆_ρ}(0) = -𝔎(ρ ∣ π)`. -/
 theorem kl_steepest_descent_ksd : klFirstVariation Φ π ρ (steinWitness Φ s ρ) = -𝔎[Φ, s] ρ :=
   sorry
 
@@ -539,7 +539,7 @@ end KLSteepestDescent
 
 ### The continuous-time dynamics -/
 
-/-- The **drift** `b(x, ρ) = (φ*_ρ)_Φ(x)` of the continuous-time dynamics: the velocity of a
+/-- The **drift** `b(x, ρ) = (ϕ⋆_ρ)_Φ(x)` of the continuous-time dynamics: the velocity of a
 particle located at `x` when the particles are distributed according to `ρ`. -/
 def drift (Φ : EuclideanSpace ℝ (Fin d) → H₀)
     (s : EuclideanSpace ℝ (Fin d) → StrongDual ℝ (EuclideanSpace ℝ (Fin d)))
@@ -635,14 +635,14 @@ end Positions
 
 /-! ### From the positions to the drift -/
 
-/-- The map `G_{ρ₀}(m) : t ↦ φ*_{(T^m_t)#ρ₀}`, which sends a candidate `m` to the drift that SVGD
+/-- The map `G_{ρ₀}(m) : t ↦ ϕ⋆_{(T^m_t)#ρ₀}`, which sends a candidate `m` to the drift that SVGD
 prescribes for the positions that `m` produces. -/
 def fixedPointMap (Φ : EuclideanSpace ℝ (Fin d) → H₀)
     (s : EuclideanSpace ℝ (Fin d) → StrongDual ℝ (EuclideanSpace ℝ (Fin d)))
     (ρ₀ : Measure (EuclideanSpace ℝ (Fin d))) (m : ℝ → 𝓗[d, H₀]) (t : ℝ) : 𝓗[d, H₀] :=
   steinWitness Φ s (ρ₀.map (trajectory Φ m 0 · t))
 
-/-- A candidate `m` is **consistent** when `m = G_{ρ₀}(m)`, i.e. `m(t) = φ*_{(T^m_t)#ρ₀}` for every
+/-- A candidate `m` is **consistent** when `m = G_{ρ₀}(m)`, i.e. `m(t) = ϕ⋆_{(T^m_t)#ρ₀}` for every
 `t ≥ 0`, i.e. `m` is a fixed point of `G_{ρ₀}`. -/
 def IsConsistent (Φ : EuclideanSpace ℝ (Fin d) → H₀)
     (s : EuclideanSpace ℝ (Fin d) → StrongDual ℝ (EuclideanSpace ℝ (Fin d)))
@@ -667,7 +667,7 @@ theorem witness_set_norm_le (hB : ∀ x ∈ Ω, ‖steinFeature Φ s x‖ ≤ B)
     (hf : f ∈ witnessSet Φ s Ω) : ‖f‖ ≤ B :=
   sorry
 
-/-- **Lemma 6 (Set of the Stein witnesses)**, Stein witnesses. `φ*_ρ ∈ 𝒲` for every
+/-- **Lemma 6 (Set of the Stein witnesses)**, Stein witnesses. `ϕ⋆_ρ ∈ 𝒲` for every
 `ρ ∈ 𝒫(Ω)`. -/
 theorem witness_set_steinWitness_mem [CompleteSpace H₀] (hS : StandingAssumptions Ω π p s Φ K C)
     [IsProbabilityMeasure ρ] (hρ : ∀ᵐ x ∂ρ, x ∈ Ω) : steinWitness Φ s ρ ∈ witnessSet Φ s Ω :=
@@ -714,7 +714,7 @@ theorem dist_steinFeature_le_modulus {x y : EuclideanSpace ℝ (Fin d)} (hx : x 
   sorry
 
 /-- **Witness estimate.** Let `ψ₁, ψ₂` move the particles of `ρ ∈ 𝒫(Ω)` into `Ω`, each by at most
-`r` from the other. Then, `‖φ*_{(ψ₁)#ρ} - φ*_{(ψ₂)#ρ}‖_𝓗 ≤ ω(r)`. -/
+`r` from the other. Then, `‖ϕ⋆_{(ψ₁)#ρ} - ϕ⋆_{(ψ₂)#ρ}‖_𝓗 ≤ ω(r)`. -/
 theorem dist_steinWitness_map_le [IsProbabilityMeasure ρ]
     {ψ₁ ψ₂ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)} (h₁ : AEMeasurable ψ₁ ρ)
     (h₂ : AEMeasurable ψ₂ ρ) (hψ₁ : ∀ᵐ x ∂ρ, ψ₁ x ∈ Ω) (hψ₂ : ∀ᵐ x ∂ρ, ψ₂ x ∈ Ω) {r : ℝ}
@@ -735,7 +735,7 @@ theorem schauder {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {Γ : Se
 
 /-- **Lemma 8 (A consistent candidate on a bounded time interval).** Suppose that the standing
 assumptions hold. Let `ρ ∈ 𝒫(Ω)` and `a > 0`. Then, there is a continuous curve
-`g : [0, a] → 𝒲` such that `g(t) = φ*_{(T^g_t)#ρ}` for every `t ∈ [0, a]`, where `T^g_t` are the
+`g : [0, a] → 𝒲` such that `g(t) = ϕ⋆_{(T^g_t)#ρ}` for every `t ∈ [0, a]`, where `T^g_t` are the
 positions of Lemma 5 for the extension of `g` to `[0, ∞)` by the constant `g(a)`. -/
 theorem consistent_candidate_bounded_interval [CompleteSpace H₀]
     (hS : StandingAssumptions Ω π p s Φ K C) [IsProbabilityMeasure ρ] (hρ : ∀ᵐ x ∂ρ, x ∈ Ω)
@@ -756,7 +756,7 @@ theorem exists_continuous_time_dynamics [CompleteSpace H₀]
 
 /-! ### Properties of the solutions -/
 
-/-- The curve `m(t) = φ*_{ρ_t}` of the Stein witnesses of a family `(T_t)_{t ≥ 0}`, where
+/-- The curve `m(t) = ϕ⋆_{ρ_t}` of the Stein witnesses of a family `(T_t)_{t ≥ 0}`, where
 `ρ_t = (T_t)#ρ₀` (Lemma 9). It is extended to negative times by `m(0)`. -/
 def witnessCurve (Φ : EuclideanSpace ℝ (Fin d) → H₀)
     (s : EuclideanSpace ℝ (Fin d) → StrongDual ℝ (EuclideanSpace ℝ (Fin d)))
@@ -781,7 +781,7 @@ private theorem IsSolution.dist_le (hB : ∀ x ∈ Ω, ‖steinFeature Φ s x‖
   sorry
 
 /-- **Lemma 9 (Properties of the solutions)**, (i). Suppose that the standing assumptions hold, let
-`ρ₀ ∈ 𝒫(Ω)`, let `(T_t)_{t ≥ 0}` solve the continuous-time SVGD equation, and let `m(t) = φ*_{ρ_t}`.
+`ρ₀ ∈ 𝒫(Ω)`, let `(T_t)_{t ≥ 0}` solve the continuous-time SVGD equation, and let `m(t) = ϕ⋆_{ρ_t}`.
 Then, `‖m(t) - m(t')‖_𝓗 ≤ ω(B C |t - t'|)` for all `t, t' ≥ 0`. -/
 theorem solution_properties_dist_le (hB : ∀ x ∈ Ω, ‖steinFeature Φ s x‖ ≤ B)
     {t t' : ℝ} (ht : 0 ≤ t) (ht' : 0 ≤ t') :
@@ -916,12 +916,12 @@ variable [CompleteSpace H₀] (hS : StandingAssumptions Ω π p s Φ K C) [IsPro
 include hS hρ
 
 /-- **Characterization of a zero KSD**, first equivalence. For `ρ ∈ 𝒫(Ω)`,
-`𝔎(ρ ∣ π) = 0 ⟺ φ*_ρ = 0`. -/
+`𝔎(ρ ∣ π) = 0 ⟺ ϕ⋆_ρ = 0`. -/
 theorem ksd_eq_zero_iff : 𝔎[Φ, s] ρ = 0 ↔ steinWitness Φ s ρ = 0 :=
   sorry
 
 /-- **Characterization of a zero KSD**, second equivalence. For `ρ ∈ 𝒫(Ω)`,
-`φ*_ρ = 0 ⟺ ∀ f ∈ 𝓗, E_{x ∼ ρ}[𝒜_s f_Φ(x)] = 0`. -/
+`ϕ⋆_ρ = 0 ⟺ ∀ f ∈ 𝓗, E_{x ∼ ρ}[𝒜_s f_Φ(x)] = 0`. -/
 theorem steinWitness_eq_zero_iff :
     steinWitness Φ s ρ = 0 ↔ ∀ f, ∫ x, steinOperator s (toVectorField Φ f) x ∂ρ = 0 :=
   sorry
