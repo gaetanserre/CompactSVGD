@@ -7,8 +7,9 @@ abstract: >
   $\Omega \subseteq \mathbb{R}^d$, without any regularity of its boundary. It proves that the
   continuous-time dynamics of SVGD exists and keeps the particles in $\Omega$, that the
   Kullback–Leibler divergence to $\pi$ decreases along it at the rate of the kernelized Stein
-  discrepancy, and that the dynamics converges weakly to $\pi$ when the kernel is Stein-universal.
-  There is no `sorry`.
+  discrepancy, and that the dynamics converges weakly to $\pi$ when the interior of $\Omega$ is
+  connected, its boundary has zero Lebesgue measure, and the kernel is $C^1$-dense, as weighted
+  Gaussian kernels are. There is no `sorry`.
 module: CompactSVGD.Paper
 # The main results, shown first on the overview with their proof maps.
 main:
@@ -47,7 +48,9 @@ along it at the rate of the [kernelized Stein discrepancy](#SVGD.kernelSteinDisc
 $\mathfrak{K}$. For every $t \ge 0$, we have that
 $$\frac{d}{dt} \mathrm{KL}(\rho_t \,\|\, \pi) = -\mathfrak{K}(\rho_t \mid \pi).$$
 [Theorem 7](#SVGD.convergence_to_target) shows that $\rho_t$ converges weakly to $\pi$ when the
-kernel is [Stein-universal](#SVGD.IsSteinUniversal).
+interior of $\Omega$ is connected, its boundary has zero Lebesgue measure, and the kernel is
+[$C^1$-dense](#SVGD.IsC1Dense). By [Proposition 2](#SVGD.isC1Dense_weighted_gaussian), weighted
+Gaussian kernels are $C^1$-dense.
 
 Each statement below is a translation of the Lean statement. Each proof is given as a map of its
 arguments, or as one sentence when it is short. The Lean statement and the Lean proof of each
@@ -1338,7 +1341,7 @@ $t = 0$.
 
 We now show that $\rho_t$ converges to $\pi$ when the kernel is rich enough.
 
-### Weak convergence and Stein-universal kernels
+### Weak convergence and $C^1$-dense kernels
 
 Let $C^0(\Omega)$ be the set of the functions $g : \mathbb{R}^d \to \mathbb{R}$ continuous on
 $\Omega$. A sequence $(\rho_n)$ of $\mathcal{P}(\Omega)$ converges weakly to $\rho$, written
@@ -1371,8 +1374,8 @@ By [Theorem 2](#SVGD.stein_witness), $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\
 ```
 
 Thus, the KSD of $\rho$ vanishes if and only if $\rho$ satisfies Stein's identity for every
-$f_\Phi$, as $\pi$ does. To deduce that $\rho = \pi$, the functions $\mathcal{A}_s f_\Phi$ must be
-rich enough. For instance, if $D\Phi(y) = 0$ at some $y \in \partial \Omega$, then $\xi_y = 0$ and
+$f_\Phi$, as $\pi$ does. This does not imply that $\rho = \pi$ in general. Indeed, if
+$D\Phi(y) = 0$ at some $y \in \partial \Omega$, then $\xi_y = 0$ and
 $\mathfrak{K}(\delta_y \mid \pi) = 0$, whereas $\delta_y \neq \pi$. The figure below shows such a
 kernel in dimension $1$.
 
@@ -1390,48 +1393,31 @@ $\mathfrak{K}(\delta_x \mid \pi) = \|\xi_x\|_{\mathcal{H}}^2 = (s(x) w(x) + w'(x
 \neq \pi$ and $\delta_1 \neq \pi$.
 ```
 
-{{SVGD.IsSteinUniversal | Definition 3}}
+These Dirac masses have no density with respect to $\pi$. By
+[Lemma 14](#SVGD.limit_points_absolutelyContinuous), $\rho_t$ cannot converge to them when
+$\mathrm{KL}(\rho_0 \,\|\, \pi) < \infty$. Thus, it is enough that the KSD vanishes only at $\pi$
+among the probability measures $\rho \ll \pi$. When $\Omega^\circ$ is connected and
+$\lambda(\partial \Omega) = 0$, this holds for the following kernels.
 
-```informal SVGD.IsSteinUniversal | Stein-universal kernel
-Let $\Phi : \mathbb{R}^d \to H_0$, $s : \mathbb{R}^d \to (\mathbb{R}^d)^*$ and
-$\Omega \subseteq \mathbb{R}^d$. The kernel is Stein-universal if the set of the functions
-$$\{\mathcal{A}_s f_\Phi + c \mid f \in \mathcal{H}, \ c \in \mathbb{R}\},$$
-restricted to $\Omega$, is dense in the space of the continuous functions from $\Omega$ to
-$\mathbb{R}$, with the topology of the uniform convergence on compact sets.
+{{SVGD.IsC1Dense | Definition 3}}
+
+```informal SVGD.IsC1Dense | $C^1$-dense kernel
+Let $\Phi : \mathbb{R}^d \to H_0$ and $\Omega \subseteq \mathbb{R}^d$. The kernel is $C^1$-dense on
+$\Omega^\circ$ if, for every continuously differentiable $g : \mathbb{R}^d \to \mathbb{R}$ with compact
+support in $\Omega^\circ$ and every $\eta > 0$, there exists $u \in H_0$ such that
+$$\forall x \in \Omega^\circ, \quad |g(x) - g_u(x)| \le \eta \quad \text{and} \quad \|Dg(x) - Dg_u(x)\| \le \eta,$$
+where $g_u(y) = \langle u, \Phi(y) \rangle_{H_0}$.
 ```
 
-As $\Omega$ is compact, this is the uniform convergence on $\Omega$.
-
-{{SVGD.isSteinUniversal_iff | Definition 3}}
-
-```informal SVGD.isSteinUniversal_iff | Stein-universal kernel, unfolded
-Suppose that the standing assumptions hold. Then, the kernel is Stein-universal if and only if
-$$\forall g \in C^0(\Omega), \forall \eta > 0, \exists f \in \mathcal{H}, \exists c \in \mathbb{R}, \quad \sup_{x \in \Omega} |g(x) - \mathcal{A}_s f_\Phi(x) - c| \le \eta.$$
-```
-
-```sketch SVGD.isSteinUniversal_iff
-As $\Omega$ is compact, the topology of the continuous functions on $\Omega$ is that of the uniform
-norm, and $\mathcal{A}_s f_\Phi$ is continuous on $\Omega$.
-```
-
-{{SVGD.isSteinUniversal_iff_mean | Property}}
-
-```informal SVGD.isSteinUniversal_iff_mean | Stein-universality through means
-Suppose that the standing assumptions hold. Then, the kernel is Stein-universal if and only if
-$$\forall g \in C^0(\Omega), \forall \eta > 0, \exists f \in \mathcal{H}, \quad \sup_{x \in \Omega} |g(x) - \mathbb{E}_{y \sim \pi}[g(y)] - \mathcal{A}_s f_\Phi(x)| \le \eta.$$
-```
-
-```sketch SVGD.isSteinUniversal_iff_mean
-By [Corollary 1](#SVGD.stein_identity), $\mathcal{A}_s f_\Phi$ has mean zero under $\pi$, so that
-integrating the bound of [Definition 3](#SVGD.isSteinUniversal_iff) against $\pi$ gives
-$|\mathbb{E}_{y \sim \pi}[g(y)] - c| \le \eta / 2$, and the triangle inequality concludes.
-```
+The functions $g_u$ are the elements of the RKHS of $k$. This definition does not involve the target
+distribution.
 
 {{SVGD.ksd_vanishes_only_at_target | Proposition 1}}
 
 ```informal SVGD.ksd_vanishes_only_at_target | The KSD vanishes only at $\pi$
-Suppose that the standing assumptions hold, that $H_0$ is complete, and that the kernel is
-Stein-universal. Let $\rho \in \mathcal{P}(\Omega)$. Then,
+Suppose that the standing assumptions hold, that $H_0$ is complete, that $\Omega^\circ$ is connected,
+that $\lambda(\partial \Omega) = 0$, and that the kernel is $C^1$-dense on $\Omega^\circ$. Let $\rho$ be a
+probability measure on $\mathbb{R}^d$ such that $\rho \ll \pi$. Then,
 $\mathfrak{K}(\rho \mid \pi) = 0 \iff \rho = \pi$.
 ```
 
@@ -1439,18 +1425,53 @@ $\mathfrak{K}(\rho \mid \pi) = 0 \iff \rho = \pi$.
 zero: `SVGD.steinWitness_eq_zero_iff`
   $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s f_\Phi(x)] = 0$ for every $f \in \mathcal{H}$
   > As $\mathfrak{K}(\rho \mid \pi) = \|\phi^\star_\rho\|_{\mathcal{H}}^2$, the KSD vanishes if and only if $\phi^\star_\rho = 0$, i.e. if and only if this holds.
-mean: `SVGD.isSteinUniversal_iff_mean`
-  $g - \mathbb{E}_\pi[g]$ is a uniform limit on $\Omega$ of functions $\mathcal{A}_s f_\Phi$
-eq: step <- zero, mean
-  $\mathbb{E}_{x \sim \rho}[g(x)] = \mathbb{E}_{y \sim \pi}[g(y)]$ for every $g \in C^0(\Omega)$
-  > $|\mathbb{E}_\rho[g] - \mathbb{E}_\pi[g]| = |\mathbb{E}_\rho[g - \mathbb{E}_\pi[g] - \mathcal{A}_s f_\Phi]| \le \eta$, for every $\eta > 0$.
-ext: Measures and bounded continuous functions `MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure` [Billingsley1999] <- eq
+dens: step <- zero
+  $\mathbb{E}_{x \sim \rho}[\mathcal{A}_s (g v)(x)] = 0$ for every $v \in \mathbb{R}^d$ and every $C^1$ function $g$ with compact support in $\Omega^\circ$
+  > As the kernel is $C^1$-dense, let $u \in H_0$ approximate $g$ and $f = (v_1 u, \dots, v_d u)$. Then, $f_\Phi = g_u v$, and $|\mathcal{A}_s (g v) - \mathcal{A}_s f_\Phi| \le (\max_\Omega \|s\| + 1) \|v\| \eta$ on $\Omega^\circ$, which has full measure under $\rho$ as $\lambda(\partial \Omega) = 0$.
+weak: step <- dens
+  $\int_{\Omega^\circ} D\varphi(x)(v) \, h(x) \, dx = 0$ for every $\varphi \in C^\infty_c(\Omega^\circ)$, with $h = \frac{d\rho}{d\pi}$
+  > Take $g = \varphi / p$, which is $C^1$ as $D(\log p) = s$ is continuous. Then, $\mathcal{A}_s (g v) = D\varphi(\cdot)(v) / p$.
+const: Zero weak gradient `Distribution.existsUnique_eq_ofFun_const_of_forall_lineDerivOp_eq_zero` <- weak
+  $h$ is constant almost everywhere on $\Omega^\circ$
+  > As $\Omega^\circ$ is connected.
+eq: step <- const
   $\rho = \pi$
-  > Two finite measures on a metric space that give the same integral to every bounded continuous function are equal. Here, they are the restrictions of $\rho$ and $\pi$ to $\Omega$, which determine $\rho$ and $\pi$.
+  > As $\lambda(\partial \Omega) = 0$, $h$ is constant $\pi$-almost everywhere. This constant is $1$, as $\rho$ and $\pi$ are probability measures.
 target: step
   $\mathfrak{K}(\pi \mid \pi) = 0$
   > By [Corollary 1](#SVGD.stein_identity), $\mathbb{E}_{x \sim \pi}[\mathcal{A}_s f_\Phi(x)] = 0$ for every $f \in \mathcal{H}$. This gives the converse implication.
-goal <- ext, target
+goal <- eq, target
+```
+
+Weighted Gaussian kernels are $C^1$-dense. No regularity of $\partial \Omega$ is needed.
+
+{{SVGD.isC1Dense_weighted_gaussian | Proposition 2}}
+
+```informal SVGD.isC1Dense_weighted_gaussian | Weighted Gaussian kernels
+Suppose that $\Omega$ is compact and that $H_0$ is complete. Let $\sigma \in \mathbb{R} \setminus
+\{0\}$, and let $\Phi_0 : \mathbb{R}^d \to H_0$ such that
+$$\forall x, y \in \mathbb{R}^d, \quad \langle \Phi_0(x), \Phi_0(y) \rangle_{H_0} = e^{-\|x - y\|^2 / (2 \sigma^2)}.$$
+Let $w : \mathbb{R}^d \to \mathbb{R}$ be continuously differentiable, with $w(x) \neq 0$ for every
+$x \in \Omega^\circ$. Then, the kernel of the feature map $\Phi = w \Phi_0$ is $C^1$-dense on
+$\Omega^\circ$.
+```
+
+```diagram SVGD.isC1Dense_weighted_gaussian
+quot: step
+  $g / w$, extended by $0$, is $C^1$ with compact support
+  > As $w \neq 0$ on the support of $g$.
+moll: Mollification `ContDiff.exists_contDiff_hasCompactSupport_tendstoUniformly_iteratedFDeriv`
+  $C^\infty_c(\mathbb{R}^d)$ is dense in the $C^1$ functions with compact support
+  > For the uniform convergence of the functions and of their derivatives.
+four: step
+  the convolutions $q \star \psi$ are dense in the Schwartz space, with $\psi(x) = e^{-\|x\|^2 / (2 \sigma^2)}$
+  > The Fourier transform $\hat{\psi}$ does not vanish. For a Schwartz function $\gamma$ and a smooth cutoff $\chi_R$, let $\hat{q} = \chi_R \hat{\gamma} / \hat{\psi}$. Then, $q \star \psi \to \gamma$ as $R \to \infty$.
+int: step <- four
+  the real part of $q \star \psi$ is $\langle u, \Phi_0(\cdot) \rangle$, with $u = \int \operatorname{Re} q(t) \, \Phi_0(t) \, dt$
+approx: step <- quot, moll, int
+  $g / w$ is approximated by functions $\langle u, \Phi_0(\cdot) \rangle$, uniformly together with its derivative
+goal <- approx
+  > Multiply by $w$, as $w$ and $Dw$ are bounded on $\Omega$.
 ```
 
 ### Convergence to the target distribution
@@ -1458,8 +1479,9 @@ goal <- ext, target
 {{SVGD.convergence_to_target | Theorem 7}}
 
 ```informal SVGD.convergence_to_target | Convergence to the target distribution
-Suppose that the standing assumptions hold, that $H_0$ is complete, and that the kernel is
-Stein-universal. Let $\rho_0$ be a probability measure on $\mathbb{R}^d$ such that
+Suppose that the standing assumptions hold, that $H_0$ is complete, that $\Omega^\circ$ is connected,
+that $\lambda(\partial \Omega) = 0$, and that the kernel is [$C^1$-dense](#SVGD.IsC1Dense) on
+$\Omega^\circ$. Let $\rho_0$ be a probability measure on $\mathbb{R}^d$ such that
 $\mathrm{KL}(\rho_0 \,\|\, \pi) < \infty$. Let $(T_t)_{t \ge 0}$ solve the [continuous-time SVGD
 equation](#SVGD.IsSolution) from $\rho_0$, and let $\rho_t = (T_t)_\# \rho_0$. Then, for every $g \in C^0(\Omega)$,
 $$\mathbb{E}_{x \sim \rho_t}[g(x)] \xrightarrow[t \to \infty]{} \mathbb{E}_{x \sim \pi}[g(x)].$$
@@ -1475,22 +1497,34 @@ sub: step <- prok
   $(\rho_{t_n})$ has a subsequence $\rho_{\tau_k} \rightharpoonup \rho_\infty$
 L13: `SVGD.limit_points_ksd_eq_zero` <- sub
   $\mathfrak{K}(\rho_\infty \mid \pi) = 0$
-P1: `SVGD.ksd_vanishes_only_at_target` <- L13
+L14: `SVGD.limit_points_absolutelyContinuous` <- sub
+  $\rho_\infty \ll \pi$
+P1: `SVGD.ksd_vanishes_only_at_target` <- L13, L14
   $\rho_\infty = \pi$
 goal <- crit, P1
 ```
 
 For the particles, [Theorem 7](#SVGD.convergence_to_target) states that the average of $g$ over the positions at time $t$,
-$\mathbb{E}_{x \sim \rho_0}[g(T_t(x))]$, tends to its average under $\pi$. It has four limitations.
-It gives no rate of convergence. It concerns the continuous-time dynamics, and not the iteration of
-SVGD. The assumption $\mathrm{KL}(\rho_0 \,\|\, \pi) < \infty$ excludes the empirical measures of
-finitely many particles. Finally, it assumes that the kernel is Stein-universal.
+$\mathbb{E}_{x \sim \rho_0}[g(T_t(x))]$, tends to its average under $\pi$. By
+[Proposition 2](#SVGD.isC1Dense_weighted_gaussian), it applies to the domain and to the kernel of the SVGD simulation above, although
+$\partial \Omega$ has a cusp and two corners. It has three limitations. It gives no rate of convergence. It concerns the continuous-time
+dynamics, and not the iteration of SVGD. Finally, the assumption $\mathrm{KL}(\rho_0 \,\|\, \pi) <
+\infty$ excludes the empirical measures of finitely many particles.
 
-The proof has three steps. First, $\mathfrak{K}(\rho_t \mid \pi) \to 0$ ([Corollary 2](#SVGD.ksd_convergence)). This does
+The two assumptions on $\Omega$ cannot be removed. If $\Omega^\circ$ is not connected, each connected
+component keeps its mass, as the particles move continuously and stay in $\Omega^\circ$. If
+$\lambda(\partial \Omega) > 0$, the particles of $\partial \Omega$ do not move. Thus, $\rho_t$ does not
+converge to $\pi$ when $\rho_0$ gives more mass than $\pi$ to a component, or to $\partial \Omega$. An
+assumption on the kernel is also needed. Indeed, $\Phi = 0$ satisfies
+[Assumption 2](#SVGD.KernelAssumption), and the particles then do not move. These remarks are not formalized.
+
+The proof has four steps. First, $\mathfrak{K}(\rho_t \mid \pi) \to 0$ ([Corollary 2](#SVGD.ksd_convergence)). This does
 not follow from the convergence of the divergence alone, as a function can converge while its
 derivative keeps oscillating. The uniform continuity of the KSD excludes these oscillations, by
-[Barbalat's lemma](#SVGD.barbalat). Second, the limit points of $\rho_t$ have a zero KSD ([Lemma 13](#SVGD.limit_points_ksd_eq_zero)). Third, they are
-equal to $\pi$ ([Proposition 1](#SVGD.ksd_vanishes_only_at_target)). Only the last step uses the Stein-universality of the kernel.
+[Barbalat's lemma](#SVGD.barbalat). Second, the limit points of $\rho_t$ have a zero KSD ([Lemma 13](#SVGD.limit_points_ksd_eq_zero)). Third, they
+have a density with respect to $\pi$ ([Lemma 14](#SVGD.limit_points_absolutelyContinuous)). Fourth, they are equal to $\pi$
+([Proposition 1](#SVGD.ksd_vanishes_only_at_target)). Only the last step uses the assumptions on $\Omega^\circ$, on $\partial \Omega$ and on the
+density of the kernel.
 
 ### The KSD tends to zero
 
@@ -1598,6 +1632,18 @@ The statement of [Lemma 13](#SVGD.limit_points_ksd_eq_zero) does not assume that
 hypothesis is not needed, as the weak convergence is given by its definition on the integrals, and
 as an integral is always defined in Lean. [Theorem 7](#SVGD.convergence_to_target) applies the lemma to a limit that lies in
 $\mathcal{P}(\Omega)$.
+
+{{SVGD.limit_points_absolutelyContinuous | Lemma 14}}
+
+```informal SVGD.limit_points_absolutelyContinuous | Limit points have a density
+Under the assumptions of [Lemma 13](#SVGD.limit_points_ksd_eq_zero), $\rho_\infty \ll \pi$.
+```
+
+```sketch SVGD.limit_points_absolutelyContinuous
+By [Theorem 6](#SVGD.time_derivative_kl_antitoneOn), $\mathrm{KL}(\rho_{t_n} \,\|\, \pi) \le
+\mathrm{KL}(\rho_0 \,\|\, \pi)$ when $t_n \ge 0$. As the Kullback–Leibler divergence is weakly lower
+semicontinuous, $\mathrm{KL}(\rho_\infty \,\|\, \pi) \le \mathrm{KL}(\rho_0 \,\|\, \pi) < \infty$.
+```
 
 ```informal 𝓗[d, H₀] | The space $\mathcal{H}$
 Let $H_0$ be a real inner product space. Then, $\mathcal{H} = H_0^d$ is the product of $d$ copies

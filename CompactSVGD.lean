@@ -8,6 +8,7 @@ public import CompactSVGD.Utils.Analysis.Calculus.Barbalat
 public import CompactSVGD.Utils.Analysis.Calculus.Divergence
 public import CompactSVGD.Utils.Analysis.Calculus.FDeriv.DetIdAddSMul
 public import CompactSVGD.Utils.Analysis.Convex.TotallyBounded
+public import CompactSVGD.Utils.Analysis.Fourier.KernelApproximation
 public import CompactSVGD.Utils.Analysis.InnerProductSpace.UnitBall
 public import CompactSVGD.Utils.Analysis.Normed.PerturbationOfIdentity
 public import CompactSVGD.Utils.Analysis.ODE.FlowHomeomorph
@@ -23,11 +24,13 @@ public import CompactSVGD.Utils.InformationTheory.KullbackLeibler.DataProcessing
 public import CompactSVGD.Utils.InformationTheory.KullbackLeibler.FirstVariation
 public import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Flow
 public import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Reweighting
+public import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Semicontinuity
 public import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Transport
 public import CompactSVGD.Utils.MeasureTheory.Function.Jacobian
 public import CompactSVGD.Utils.MeasureTheory.Function.LocallyIntegrable
+public import CompactSVGD.Utils.MeasureTheory.Function.WeakGradient
 public import CompactSVGD.Utils.MeasureTheory.Integral.Map
-public import CompactSVGD.Utils.MeasureTheory.Measure.Map
+public import CompactSVGD.Utils.MeasureTheory.Measure.LogGradient
 public import CompactSVGD.Utils.MeasureTheory.Measure.WithDensity
 public import CompactSVGD.Utils.Topology.MetricSpace.ModulusOfContinuity
 public import CompactSVGD.Utils.Topology.Order.Gluing

@@ -1,12 +1,13 @@
 # CompactSVGD
 
 A Lean 4 formalization of the theory of Stein Variational Gradient Descent (SVGD) on a compact
-domain. It proves that, on a compact domain `Ω ⊆ ℝᵈ`, the continuous-time dynamics of SVGD
-exists, that the time derivative of the Kullback–Leibler divergence to the target is minus the
-kernelized Stein discrepancy, and that the dynamics converges weakly to the target when the kernel
-is Stein-universal. There is no
-`sorry`. The project depends on Mathlib and on [Tau Ceti](https://github.com/TauCetiProject/TauCeti)
-(branch `main`, which pins Mathlib), and the code follows the Mathlib style guidelines.
+domain. It proves that, on a compact domain `Ω ⊆ ℝᵈ`, the continuous-time dynamics of SVGD exists,
+that the time derivative of the Kullback–Leibler divergence to the target is minus the kernelized
+Stein discrepancy, and that the dynamics converges weakly to the target when the interior of `Ω` is
+connected, its boundary has zero Lebesgue measure, and the kernel is `C¹`-dense, as the weighted
+Gaussian kernels are. There is no `sorry`. The project depends on Mathlib and on
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) (branch `main`, which pins Mathlib), and the
+code follows the Mathlib style guidelines.
 
 ## Organization
 
@@ -18,8 +19,9 @@ below). The project has three parts.
 1. **`CompactSVGD/Utils/`**, the general mathematics that Mathlib or Tau Ceti do not have yet: the
    divergence of a vector field, global solutions of Lipschitz ODEs (built on Tau Ceti's
    `ODE.nonautonomousSolution`) and the Jacobian of their flows, Liouville's formula, Barbalat's
-   lemma, the modulus of continuity, and the Kullback–Leibler divergence of a transported measure
-   and along a flow. Nothing there mentions SVGD.
+   lemma, the modulus of continuity, the Kullback–Leibler divergence of a transported measure and
+   along a flow, functions with a zero weak gradient, and the approximation of `C¹` functions by a
+   Gaussian kernel. Nothing there mentions SVGD.
 2. **`CompactSVGD/FeatureMap/`**, the lemmas on the vector fields `y ↦ (⟪hᵢ, Φ y⟫)ᵢ` of the
    elements `h` of `𝓗 = H₀ᵈ`, for a feature map `Φ : ℝᵈ → H₀`, and on the trajectories of the
    vector field of a curve in `𝓗`.

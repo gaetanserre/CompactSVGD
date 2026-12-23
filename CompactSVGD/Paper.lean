@@ -15,13 +15,15 @@ import CompactSVGD.FeatureMap.VectorField
 import CompactSVGD.Utils.Analysis.Calculus.Barbalat
 import CompactSVGD.Utils.Analysis.Calculus.Divergence
 import CompactSVGD.Utils.Analysis.Convex.TotallyBounded
+import CompactSVGD.Utils.Analysis.Fourier.KernelApproximation
 import CompactSVGD.Utils.Analysis.InnerProductSpace.UnitBall
 import CompactSVGD.Utils.Analysis.Normed.PerturbationOfIdentity
 import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Basic
 import CompactSVGD.Utils.InformationTheory.KullbackLeibler.FirstVariation
+import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Semicontinuity
 import CompactSVGD.Utils.InformationTheory.KullbackLeibler.Transport
 import CompactSVGD.Utils.MeasureTheory.Function.LocallyIntegrable
-import CompactSVGD.Utils.MeasureTheory.Measure.Map
+import CompactSVGD.Utils.MeasureTheory.Measure.LogGradient
 import CompactSVGD.Utils.MeasureTheory.Measure.WithDensity
 import CompactSVGD.Utils.Topology.MetricSpace.ModulusOfContinuity
 import CompactSVGD.Utils.Topology.Order.Gluing
@@ -39,9 +41,10 @@ import TauCeti.Analysis.ODE.Gronwall.TwoSided
 This file develops the theory of Stein Variational Gradient Descent (SVGD) on a compact domain
 `Ω ⊆ ℝᵈ`: the continuous-time dynamics of SVGD exists, the Kullback–Leibler divergence to the
 target decreases along it at the rate of the kernelized Stein discrepancy, and the dynamics
-converges weakly to the target when the kernel is Stein-universal. The main definitions,
-assumptions and results are numbered, with one counter per kind (Assumption 1, Definition 2,
-Lemma 5, ...), and their proofs are commented.
+converges weakly to the target when the interior of `Ω` is connected, `∂Ω` has zero Lebesgue
+measure, and the kernel is `C¹`-dense. The main definitions, assumptions and results are numbered,
+with one counter per kind (Assumption 1, Definition 2, Lemma 5, ...), and their proofs are
+commented.
 
 Theorems 4, 6 and 7 are numbered where they are announced, but stated after the lemmas of their
 proof. The general results whose proof does not involve SVGD (Lemmas 1 and 2, Theorems 1 and 5,
@@ -58,8 +61,8 @@ statements are recalled here by `example`s proved by `rfl`.
 * `SVGD.exists_continuous_time_dynamics`: **Theorem 4**, the continuous-time dynamics of SVGD
   exists.
 * `SVGD.time_derivative_kl`: **Theorem 6**, `d/dt KL(ρ_t ‖ π) = -𝔎(ρ_t ∣ π)`.
-* `SVGD.convergence_to_target`: **Theorem 7**, `ρ_t` converges weakly to `π` when the kernel is
-  Stein-universal.
+* `SVGD.convergence_to_target`: **Theorem 7**, `ρ_t` converges weakly to `π` when `Ω°` is connected,
+  `λ(∂Ω) = 0` and the kernel is `C¹`-dense.
 
 ## Notation
 
@@ -96,10 +99,12 @@ statements are recalled here by `example`s proved by `rfl`.
 * The integrability parts of Theorem 1 and Corollary 1 (`SVGD.first_variation_integrable`,
   `SVGD.stein_identity_integrable`) assume neither that `v` is Lipschitz nor that `v = 0` on `∂Ω`:
   their proofs do not use these hypotheses.
-* Lemma 13 (`SVGD.limit_points_ksd_eq_zero`) does not assume `ρ_∞ ∈ 𝒫(Ω)`. In the informal
-  statement, this hypothesis makes the weak convergence and `E_{x ∼ ρ_∞}[𝒜_s f_Φ(x)]` meaningful.
-  Here, the weak convergence is the hypothesis `hconv` on the integrals, and a Bochner integral is
-  always defined.
+* Lemmas 13 and 14 (`SVGD.limit_points_ksd_eq_zero`, `SVGD.limit_points_absolutelyContinuous`) do
+  not assume `ρ_∞ ∈ 𝒫(Ω)`. In the informal statement, this hypothesis makes the weak convergence and
+  `E_{x ∼ ρ_∞}[𝒜_s f_Φ(x)]` meaningful. Here, the weak convergence is the hypothesis `hconv` on the
+  integrals, and a Bochner integral is always defined.
+* In Proposition 1 and Theorem 7, "`Ω°` is connected" is `IsPreconnected (interior Ω)`, which also
+  allows the empty set. There, `Ω°` is not empty, as `π(Ω) = 1` and `λ(∂Ω) = 0`.
 
 ## References
 
@@ -1370,7 +1375,7 @@ end TimeDerivativeKL
 
 /-! ## Convergence
 
-### Weak convergence and Stein-universal kernels
+### Weak convergence and `C¹`-dense kernels
 
 A sequence `(ρ_n)` of `𝒫(Ω)` converges weakly to `ρ ∈ 𝒫(Ω)` if `E_{x ∼ ρ_n}[g(x)] → E_{x ∼ ρ}[g(x)]`
 for every `g ∈ C⁰(Ω)`. Here, `g ∈ C⁰(Ω)` is a function `g : ℝᵈ → ℝ` continuous on `Ω`, whose values
@@ -1399,133 +1404,112 @@ theorem steinWitness_eq_zero_iff :
 
 end KSDZero
 
-/-- **Definition 3 (Stein-universal kernel).** The kernel is Stein-universal if the set of the
-functions `𝒜_s f_Φ + c`, for `f ∈ 𝓗` and `c ∈ ℝ`, restricted to `Ω`, is dense in `C⁰(Ω)` for the
-uniform convergence on `Ω`. As `Ω` is compact, the topology of `C(Ω, ℝ)` is that of the uniform
-convergence on `Ω`. -/
-def IsSteinUniversal (Φ : EuclideanSpace ℝ (Fin d) → H₀)
-    (s : EuclideanSpace ℝ (Fin d) → StrongDual ℝ (EuclideanSpace ℝ (Fin d)))
-    (Ω : Set (EuclideanSpace ℝ (Fin d))) : Prop :=
-  Dense {g : C(Ω, ℝ) | ∃ f : 𝓗[d, H₀], ∃ c : ℝ,
-    ∀ x : Ω, g x = steinOperator s (toVectorField Φ f) x + c}
+/-- **Definition 3 (`C¹`-dense kernel).** The kernel is `C¹`-dense on `Ω°` if every `C¹` function
+`g : ℝᵈ → ℝ` with compact support in `Ω°` is approximated on `Ω°`, uniformly together with its
+derivative, by the functions `y ↦ ⟪u, Φ(y)⟫` for `u ∈ H₀`. These functions are `C¹` when `Φ` is, as
+in Assumption 2. -/
+def IsC1Dense (Φ : EuclideanSpace ℝ (Fin d) → H₀) (Ω : Set (EuclideanSpace ℝ (Fin d))) : Prop :=
+  ∀ g : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ 1 g → HasCompactSupport g →
+    tsupport g ⊆ interior Ω → ∀ η > 0, ∃ u : H₀, ∀ x ∈ interior Ω,
+      |g x - ⟪u, Φ x⟫| ≤ η ∧ ‖fderiv ℝ g x - fderiv ℝ (fun y ↦ ⟪u, Φ y⟫) x‖ ≤ η
 
-open scoped Classical in
-/-- The extension by `0` of a function of `C(Ω, ℝ)` is continuous on `Ω`. -/
-private theorem continuousOn_dite (g : C(Ω, ℝ)) :
-    ContinuousOn (fun x ↦ if hx : x ∈ Ω then g ⟨x, hx⟩ else 0) Ω := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  convert g.continuous with x
-  simp
+/-- The Stein operator of a vector field `x ↦ g(x) v` with a constant direction `v`:
+`𝒜_s (g v)(x) = s(x)(v) g(x) + Dg(x)(v)`. -/
+private theorem steinOperator_smul_const {g : EuclideanSpace ℝ (Fin d) → ℝ}
+    {x : EuclideanSpace ℝ (Fin d)} (hg : DifferentiableAt ℝ g x) (v : EuclideanSpace ℝ (Fin d)) :
+    steinOperator s (fun y ↦ g y • v) x = s x v * g x + fderiv ℝ g x v := by
+  simp [steinOperator, divergence, fderiv_fun_smul hg (differentiableAt_const v), mul_comm]
 
-/-- **Definition 3 (Stein-universal kernel)**, unfolded. Suppose that the standing assumptions
-hold. The kernel is Stein-universal if and only if, for every `g ∈ C⁰(Ω)` and every `η > 0`, there
-are `f ∈ 𝓗` and `c ∈ ℝ` such that `sup_{x ∈ Ω} |g(x) - 𝒜_s f_Φ(x) - c| ≤ η`. -/
-theorem isSteinUniversal_iff (hS : StandingAssumptions Ω π p s Φ K C) :
-    IsSteinUniversal Φ s Ω ↔ ∀ g : EuclideanSpace ℝ (Fin d) → ℝ, ContinuousOn g Ω → ∀ η > 0,
-      ∃ f : 𝓗[d, H₀], ∃ c : ℝ, ∀ x ∈ Ω, |g x - steinOperator s (toVectorField Φ f) x - c| ≤ η := by
-  have : CompactSpace Ω := isCompact_iff_compactSpace.1 hS.isCompact
-  refine ⟨fun hU g hg η hη ↦ ?_, fun h g ↦ Metric.mem_closure_iff.2 fun η hη ↦ ?_⟩
-  · obtain ⟨_, ⟨f, c, hfc⟩, hdist⟩ :=
-      Metric.mem_closure_iff.1 (hU ⟨Ω.domRestrict g, hg.domRestrict⟩) η hη
-    refine ⟨f, c, fun x hx ↦ ?_⟩
-    have := (ContinuousMap.dist_apply_le_dist ⟨x, hx⟩).trans hdist.le
-    simpa [hfc, Real.dist_eq, sub_add_eq_sub_sub] using this
-  · obtain ⟨f, c, hfc⟩ := h _ (continuousOn_dite g) (η / 2) (half_pos hη)
-    refine ⟨⟨fun x ↦ steinOperator s (toVectorField Φ f) x + c,
-      ((continuousOn_steinOperator hS f).add continuousOn_const).domRestrict⟩, ⟨f, c, fun _ ↦ rfl⟩,
-      ((ContinuousMap.dist_le (half_pos hη).le).2 fun x ↦ ?_).trans_lt (half_lt_self hη)⟩
-    rw [Real.dist_eq]
-    change |g x - (steinOperator s (toVectorField Φ f) x + c)| ≤ η / 2
-    rw [← sub_sub]
-    simpa using hfc x x.property
-
-/-- If `|g - A - c| ≤ η` on `Ω` and `E_μ[A] = 0` for a probability measure `μ` carried by `Ω`,
-then `|E_μ[g] - c| ≤ η`. -/
-private theorem abs_integral_sub_le_of_integral_eq_zero {μ : Measure (EuclideanSpace ℝ (Fin d))}
-    [IsProbabilityMeasure μ] (hμ : ∀ᵐ x ∂μ, x ∈ Ω) {g A : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hg : Integrable g μ) (hA : Integrable A μ) (hA₀ : ∫ x, A x ∂μ = 0) {c η : ℝ}
-    (h : ∀ x ∈ Ω, |g x - A x - c| ≤ η) : |∫ x, g x ∂μ - c| ≤ η := by
-  have hsub : ∫ x, g x ∂μ - c = ∫ x, (g x - A x - c) ∂μ := by
-    rw [integral_sub (f := fun x ↦ g x - A x) (hg.sub hA) (integrable_const c),
-      integral_sub hg hA, hA₀, integral_const]
-    simp
-  rw [hsub, ← Real.norm_eq_abs]
-  exact (norm_integral_le_of_norm_le_const (C := η)
-    (hμ.mono fun x hx ↦ by simpa [Real.norm_eq_abs] using h x hx)).trans_eq (by simp)
-
-/-- **Stein-universality through means.** Suppose that the standing assumptions hold. The kernel is
-Stein-universal if and only if, for every `g ∈ C⁰(Ω)` and every `η > 0`, there is `f ∈ 𝓗` such that
-`sup_{x ∈ Ω} |g(x) - E_{y ∼ π}[g(y)] - 𝒜_s f_Φ(x)| ≤ η`. -/
-theorem isSteinUniversal_iff_mean (hS : StandingAssumptions Ω π p s Φ K C) :
-    IsSteinUniversal Φ s Ω ↔ ∀ g : EuclideanSpace ℝ (Fin d) → ℝ, ContinuousOn g Ω → ∀ η > 0,
-      ∃ f : 𝓗[d, H₀], ∀ x ∈ Ω,
-        |g x - ∫ y, g y ∂π - steinOperator s (toVectorField Φ f) x| ≤ η := by
-  have := hS.target.isProbabilityMeasure
-  have hπ := hS.target.ae_mem hS.measurableSet
-  rw [isSteinUniversal_iff hS]
-  refine ⟨fun h g hg η hη ↦ ?_, fun h g hg η hη ↦ ?_⟩
-  · -- Apply Definition 3 with `η / 2`. Integrating against `π`, `|E_π[g] - c| ≤ η / 2`, as
-    -- `E_π[𝒜_s f_Φ] = 0` (Corollary 1).
-    obtain ⟨f, c, hfc⟩ := h g hg (η / 2) (half_pos hη)
-    have hA := stein_identity hS.isCompact hS.target (hS.kernel.contDiff_toVectorField f)
-      (hS.kernel.lipschitzWith_toVectorField f) (hS.kernel.toVectorField_eq_zero f)
-    have hAi := stein_identity_integrable hS.isCompact hS.target
-      (hS.kernel.contDiff_toVectorField f)
-    have hgi : Integrable g π := hg.integrable_of_ae_mem hS.isCompact hπ
-    have hc : |∫ y, g y ∂π - c| ≤ η / 2 :=
-      abs_integral_sub_le_of_integral_eq_zero hπ hgi hAi hA hfc
-    -- By the triangle inequality.
-    refine ⟨f, fun x hx ↦ ?_⟩
-    calc |g x - ∫ y, g y ∂π - steinOperator s (toVectorField Φ f) x|
-        = |(g x - steinOperator s (toVectorField Φ f) x - c) - (∫ y, g y ∂π - c)| := by ring_nf
-      _ ≤ |g x - steinOperator s (toVectorField Φ f) x - c| + |∫ y, g y ∂π - c| := abs_sub _ _
-      _ ≤ η / 2 + η / 2 := add_le_add (hfc x hx) hc
-      _ = η := add_halves η
-  · -- Definition 3 holds with `c = E_π[g]`.
-    obtain ⟨f, hf⟩ := h g hg η hη
-    exact ⟨f, ∫ y, g y ∂π, fun x hx ↦ by simpa [sub_sub, add_comm] using hf x hx⟩
+/-- If the kernel is `C¹`-dense and `E_ρ[𝒜_s f_Φ] = 0` for every `f ∈ 𝓗`, then `E_ρ[𝒜_s (g v)] = 0`
+for every `C¹` function `g` with compact support in `Ω°` and every `v ∈ ℝᵈ`. -/
+private theorem IsC1Dense.integral_eq_zero (hS : StandingAssumptions Ω π p s Φ K C)
+    (hΦ : IsC1Dense Φ Ω) [IsProbabilityMeasure ρ] (hρi : ∀ᵐ x ∂ρ, x ∈ interior Ω)
+    (h₀ : ∀ f, ∫ x, steinOperator s (toVectorField Φ f) x ∂ρ = 0)
+    {g : EuclideanSpace ℝ (Fin d) → ℝ} (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g)
+    (hgΩ : tsupport g ⊆ interior Ω) (v : EuclideanSpace ℝ (Fin d)) :
+    ∫ x, (s x v * g x + fderiv ℝ g x v) ∂ρ = 0 := by
+  have hρ : ∀ᵐ x ∂ρ, x ∈ Ω := hρi.mono fun _ hx ↦ interior_subset hx
+  obtain ⟨S, hS'⟩ := hS.isCompact.exists_bound_of_continuousOn hS.target.continuousOn_score
+  obtain ⟨x₀, hx₀⟩ := hρ.exists
+  have hS₀ : 0 ≤ S := (norm_nonneg _).trans (hS' x₀ hx₀)
+  refine eq_of_forall_dist_le fun ε hε ↦ ?_
+  -- Let `u ∈ H₀` approximate `g`, and let `f = (v₁ u, ..., v_d u)`, so that `f_Φ = ⟪u, Φ(·)⟫ v`.
+  obtain ⟨u, hu⟩ := hΦ g hg hgc hgΩ (ε / ((S + 1) * (‖v‖ + 1))) (by positivity)
+  let f : 𝓗[d, H₀] := WithLp.toLp 2 fun i ↦ v i • u
+  have hf : toVectorField Φ f = fun y ↦ ⟪u, Φ y⟫ • v := by
+    ext y i
+    simp [f, inner_smul_left, mul_comm]
+  have hud : Differentiable ℝ fun y ↦ ⟪u, Φ y⟫ :=
+    (differentiable_const u).inner ℝ (hS.kernel.contDiff.differentiable one_ne_zero)
+  have hgi : Integrable (fun x ↦ s x v * g x + fderiv ℝ g x v) ρ :=
+    (((hS.target.continuousOn_score.clm_apply continuousOn_const).mul
+      hg.continuous.continuousOn).add ((hg.continuous_fderiv one_ne_zero).clm_apply
+        continuous_const).continuousOn).integrable_of_ae_mem hS.isCompact hρ
+  have hfi := (continuousOn_steinOperator hS f).integrable_of_ae_mem hS.isCompact hρ
+  -- On `Ω°`, `|𝒜_s (g v) - 𝒜_s f_Φ| ≤ ε`, and `E_ρ[𝒜_s f_Φ] = 0`.
+  rw [dist_zero_right, ← sub_zero (∫ x, _ ∂ρ), ← h₀ f, ← integral_sub hgi hfi]
+  refine (norm_integral_le_of_norm_le_const (C := ε) (hρi.mono fun x hxi ↦ ?_)).trans_eq (by simp)
+  have hx := interior_subset hxi
+  obtain ⟨h₁, h₂⟩ := hu x hxi
+  rw [hf, steinOperator_smul_const (hud x)]
+  calc ‖s x v * g x + fderiv ℝ g x v -
+        (s x v * ⟪u, Φ x⟫ + fderiv ℝ (fun y ↦ ⟪u, Φ y⟫) x v)‖
+      = ‖s x v * (g x - ⟪u, Φ x⟫) +
+          (fderiv ℝ g x - fderiv ℝ (fun y ↦ ⟪u, Φ y⟫) x) v‖ := by
+        rw [sub_apply]
+        ring_nf
+    _ ≤ S * ‖v‖ * (ε / ((S + 1) * (‖v‖ + 1))) + ε / ((S + 1) * (‖v‖ + 1)) * ‖v‖ := by
+        refine (norm_add_le _ _).trans (add_le_add ?_ (ContinuousLinearMap.le_of_opNorm_le _ h₂ v))
+        rw [norm_mul]
+        gcongr
+        · exact (s x).le_of_opNorm_le (hS' x hx) v
+        · exact h₁
+    _ = (S + 1) * ‖v‖ / ((S + 1) * (‖v‖ + 1)) * ε := by ring
+    _ ≤ 1 * ε := by
+        gcongr
+        exact div_le_one_of_le₀ (by gcongr; linarith) (by positivity)
+    _ = ε := one_mul ε
 
 /-- **Proposition 1 (The KSD vanishes only at `π`).** Suppose that the standing assumptions hold,
-and that the kernel is Stein-universal. Then, `𝔎(ρ ∣ π) = 0 ⟺ ρ = π` for every `ρ ∈ 𝒫(Ω)`. -/
+that `Ω°` is connected, that `λ(∂Ω) = 0`, and that the kernel is `C¹`-dense. Then,
+`𝔎(ρ ∣ π) = 0 ⟺ ρ = π` for every probability measure `ρ` that is absolutely continuous with respect
+to `π`. -/
 theorem ksd_vanishes_only_at_target [CompleteSpace H₀] (hS : StandingAssumptions Ω π p s Φ K C)
-    (hU : IsSteinUniversal Φ s Ω) [IsProbabilityMeasure ρ] (hρ : ∀ᵐ x ∂ρ, x ∈ Ω) :
-    𝔎[Φ, s] ρ = 0 ↔ ρ = π := by
-  have := hS.target.isProbabilityMeasure
-  have hπ := hS.target.ae_mem hS.measurableSet
+    (hΩc : IsPreconnected (interior Ω)) (hΩ₀ : volume (frontier Ω) = 0) (hΦ : IsC1Dense Φ Ω)
+    [IsProbabilityMeasure ρ] (hρ : ρ ≪ π) : 𝔎[Φ, s] ρ = 0 ↔ ρ = π := by
   refine ⟨fun hK ↦ ?_, fun h ↦ h ▸ ksd_target_eq_zero hS⟩
+  obtain ⟨hπ, hπ₁, hp, -, hp₀, hs, hsc⟩ := hS.target
+  -- As `λ(∂Ω) = 0`, `π = p · λ_{Ω°}`, so that `ρ` is carried by `Ω°`.
+  rw [← Measure.restrict_congr_set (interior_ae_eq_of_null_frontier hΩ₀)] at hπ
+  have hρi : ∀ᵐ x ∂ρ, x ∈ interior Ω :=
+    hρ.ae_le (hπ ▸ ae_withDensity_restrict_mem isOpen_interior.measurableSet _)
+  have hρΩ : ∀ᵐ x ∂ρ, x ∈ Ω := hρi.mono fun _ hx ↦ interior_subset hx
   -- By `SVGD.ksd_eq_zero_iff` and `SVGD.steinWitness_eq_zero_iff`, `E_ρ[𝒜_s f_Φ] = 0` for every
-  -- `f ∈ 𝓗`.
-  have h₀ := (steinWitness_eq_zero_iff hS hρ).1 ((ksd_eq_zero_iff hS hρ).1 hK)
-  -- By `SVGD.isSteinUniversal_iff_mean`, `E_ρ[g] = E_π[g]` for every `g ∈ C⁰(Ω)`.
-  have hg (g : EuclideanSpace ℝ (Fin d) → ℝ) (hgc : ContinuousOn g Ω) :
-      ∫ x, g x ∂ρ = ∫ x, g x ∂π := eq_of_forall_dist_le fun η hη ↦ by
-    obtain ⟨f, hf⟩ := (isSteinUniversal_iff_mean hS).1 hU g hgc η hη
-    have hgi : Integrable g ρ := hgc.integrable_of_ae_mem hS.isCompact hρ
-    have hAi : Integrable (steinOperator s (toVectorField Φ f)) ρ :=
-      (continuousOn_steinOperator hS f).integrable_of_ae_mem hS.isCompact hρ
-    rw [Real.dist_eq]
-    exact abs_integral_sub_le_of_integral_eq_zero hρ hgi hAi (h₀ f) fun x hx ↦ by
-      rw [sub_right_comm]
-      exact hf x hx
-  -- Thus, `ρ|_Ω` and `π|_Ω` are two probability measures on the metric space `Ω` that give the
-  -- same integral to every bounded continuous function, hence are equal.
-  have hΩm := hS.measurableSet
-  have hι := MeasurableEmbedding.subtypeVal hΩm
-  have : IsProbabilityMeasure (ρ.comap ((↑) : Ω → EuclideanSpace ℝ (Fin d))) :=
-    hι.isProbabilityMeasure_comap (by rwa [Subtype.range_coe])
-  have : IsProbabilityMeasure (π.comap ((↑) : Ω → EuclideanSpace ℝ (Fin d))) :=
-    hι.isProbabilityMeasure_comap (by rwa [Subtype.range_coe])
-  have hres : ρ.comap ((↑) : Ω → EuclideanSpace ℝ (Fin d)) = π.comap (↑) :=
-    ext_of_forall_integral_eq_of_IsFiniteMeasure fun h ↦ by
-      classical
-      have := hg (fun x ↦ if hx : x ∈ Ω then h ⟨x, hx⟩ else 0) (continuousOn_dite h.toContinuousMap)
-      rw [← Measure.restrict_eq_self_of_ae_mem hρ, ← Measure.restrict_eq_self_of_ae_mem hπ,
-        ← map_comap_subtypeVal hΩm, ← map_comap_subtypeVal hΩm, hι.integral_map,
-        hι.integral_map] at this
-      simpa using this
-  -- As `ρ` and `π` are determined by their restrictions to `Ω`, `ρ = π`.
-  rw [← Measure.restrict_eq_self_of_ae_mem hρ, ← Measure.restrict_eq_self_of_ae_mem hπ,
-    ← map_comap_subtypeVal hΩm, ← map_comap_subtypeVal hΩm, hres]
+  -- `f ∈ 𝓗`. As the kernel is `C¹`-dense, `E_ρ[𝒜_s (g v)] = 0` for every `C¹` function `g` with
+  -- compact support in `Ω°` and every `v ∈ ℝᵈ`.
+  have h₀ := (steinWitness_eq_zero_iff hS hρΩ).1 ((ksd_eq_zero_iff hS hρΩ).1 hK)
+  have hg := fun g hg hgc hgΩ ↦ hΦ.integral_eq_zero hS hρi h₀ (g := g) hg hgc hgΩ
+  -- With `g = φ / p`, the weak gradient of the density `dρ/dπ` is zero on `Ω°`. As `Ω°` is
+  -- connected, this density is constant.
+  subst hπ
+  exact eq_withDensity_of_forall_integral_fderiv_eq_zero isOpen_interior hΩc hp
+    (fun x hx ↦ hp₀ x (interior_subset hx)) hs (hsc.mono interior_subset) hρ hg
+
+/-- **Proposition 2 (Weighted Gaussian kernels).** Let `Ω` be compact, let `Φ₀ : ℝᵈ → H₀` be a
+feature map of the Gaussian kernel of width `σ ≠ 0`, i.e.
+`⟪Φ₀(x), Φ₀(y)⟫ = exp(-‖x - y‖² / (2 σ²))`, and let `w : ℝᵈ → ℝ` be `C¹`, with `w(x) ≠ 0` for every
+`x ∈ Ω°`. Then, the kernel of the feature map `Φ(x) = w(x) Φ₀(x)`, i.e.
+`k(x, y) = w(x) w(y) exp(-‖x - y‖² / (2 σ²))`, is `C¹`-dense. -/
+theorem isC1Dense_weighted_gaussian [CompleteSpace H₀] (hΩ : IsCompact Ω)
+    {w : EuclideanSpace ℝ (Fin d) → ℝ} (hw : ContDiff ℝ 1 w) (hw₀ : ∀ x ∈ interior Ω, w x ≠ 0)
+    {Φ₀ : EuclideanSpace ℝ (Fin d) → H₀} {σ : ℝ} (hσ : σ ≠ 0)
+    (hΦ₀ : ∀ x y, ⟪Φ₀ x, Φ₀ y⟫ = Real.exp (-‖x - y‖ ^ 2 / (2 * σ ^ 2))) :
+    IsC1Dense (fun x ↦ w x • Φ₀ x) Ω :=
+  -- The function `g / w` is `C¹` with compact support. By the Fourier transform, it is approximated
+  -- by the functions `⟪u, Φ₀(·)⟫`, and `w` and `Dw` are bounded on `Ω`.
+  fun _ hg hgc hgΩ _ hη ↦
+    (hg.exists_norm_sub_inner_smul_le_of_gaussian hgc hgΩ hΩ hw hw₀ hσ hΦ₀ hη).imp
+      fun _ h x hx ↦ h x (interior_subset hx)
 
 /-! ### Convergence to the target distribution
 
@@ -1534,9 +1518,9 @@ below, after the lemmas of its proof.
 
 ### Strategy of the proof of Theorem 7
 
-The proof has three steps: `𝔎(ρ_t ∣ π) → 0` (`SVGD.ksd_convergence`), the limit points of `ρ_t`
-have a zero KSD (`SVGD.limit_points_ksd_eq_zero`), and these limit points are `π`
-(`SVGD.convergence_to_target`).
+The proof has four steps: `𝔎(ρ_t ∣ π) → 0` (`SVGD.ksd_convergence`), the limit points of `ρ_t`
+have a zero KSD (`SVGD.limit_points_ksd_eq_zero`), they have a density with respect to `π`
+(`SVGD.limit_points_absolutelyContinuous`), and thus they are `π` (`SVGD.convergence_to_target`).
 
 ### The KSD tends to zero -/
 
@@ -1632,14 +1616,44 @@ theorem limit_points_ksd_eq_zero (hKL : klDiv ρ₀ π ≠ ∞) {t : ℕ → ℝ
   -- Thus, every term of the supremum of Definition 2 vanishes.
   simp [kernelSteinDiscrepancy, hterm]
 
+/-- **Lemma 14 (Limit points have a density).** Under the assumptions of Lemma 13, `ρ_∞` is
+absolutely continuous with respect to `π`. -/
+theorem limit_points_absolutelyContinuous (hKL : klDiv ρ₀ π ≠ ∞) {t : ℕ → ℝ}
+    (ht : Tendsto t atTop atTop) {ρ_lim : Measure (EuclideanSpace ℝ (Fin d))}
+    (hconv : ∀ g : EuclideanSpace ℝ (Fin d) → ℝ, ContinuousOn g Ω →
+      Tendsto (fun n ↦ ∫ x, g x ∂ρ₀.map (T (t n))) atTop (𝓝 (∫ x, g x ∂ρ_lim))) :
+    ρ_lim ≪ π := by
+  -- With `g = 1`, the weak convergence shows that `ρ_∞` is a probability measure.
+  have : IsProbabilityMeasure ρ_lim := by
+    have h : Tendsto (fun n ↦ ∫ _, (1 : ℝ) ∂ρ₀.map (T (t n))) atTop (𝓝 1) := by simp
+    have h' := tendsto_nhds_unique (hconv (fun _ ↦ 1) continuousOn_const) h
+    rw [integral_const, smul_eq_mul, mul_one] at h'
+    exact ⟨(ENNReal.toReal_eq_one_iff _).1 h'⟩
+  -- Thus, `ρ_{t_n}` tends weakly to `ρ_∞` in `𝒫(ℝᵈ)`.
+  let u (n : ℕ) : ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) := ⟨ρ₀.map (T (t n)), inferInstance⟩
+  have hlim : Tendsto u atTop (𝓝 ⟨ρ_lim, inferInstance⟩) :=
+    ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.2 fun g ↦
+      hconv g g.continuous.continuousOn
+  -- By Theorem 6, `KL(ρ_{t_n} ‖ π) ≤ KL(ρ₀ ‖ π)`, and this bound passes to the limit, as the
+  -- Kullback–Leibler divergence is weakly lower semicontinuous.
+  have hle : klDiv ρ_lim π ≤ klDiv ρ₀ π := by
+    refine klDiv_le_of_tendsto hlim
+      (tendsto_const_nhds (x := ⟨π, hS.target.isProbabilityMeasure⟩)) ?_
+    filter_upwards [ht.eventually_ge_atTop 0] with n hn
+    have := time_derivative_kl_antitoneOn hS hKL hT self_mem_Ici hn hn
+    simp only [hT.zero, Measure.map_id] at this
+    exact (ENNReal.toReal_le_toReal (time_derivative_kl_ne_top hS hKL hT hn) hKL).1 this
+  exact (klDiv_ne_top_iff.1 (hle.trans_lt hKL.lt_top).ne).1
+
 /-! ### Identification of the limit -/
 
 /-- **Theorem 7 (Convergence to the target distribution).** Suppose that the standing assumptions
-hold, and that the kernel is Stein-universal. Let `ρ₀` be a probability measure with
-`KL(ρ₀ ‖ π) < ∞`, let `(T_t)_{t ≥ 0}` solve the continuous-time SVGD equation, and let
-`ρ_t = (T_t)#ρ₀`. Then, `ρ_t` converges weakly to `π`: `E_{x ∼ ρ_t}[g(x)] → E_{x ∼ π}[g(x)]` for
-every `g ∈ C⁰(Ω)`. -/
-theorem convergence_to_target (hU : IsSteinUniversal Φ s Ω) (hKL : klDiv ρ₀ π ≠ ∞)
+hold, that `Ω°` is connected, that `λ(∂Ω) = 0`, and that the kernel is `C¹`-dense. Let `ρ₀` be a
+probability measure with `KL(ρ₀ ‖ π) < ∞`, let `(T_t)_{t ≥ 0}` solve the continuous-time SVGD
+equation, and let `ρ_t = (T_t)#ρ₀`. Then, `ρ_t` converges weakly to `π`:
+`E_{x ∼ ρ_t}[g(x)] → E_{x ∼ π}[g(x)]` for every `g ∈ C⁰(Ω)`. -/
+theorem convergence_to_target (hΩc : IsPreconnected (interior Ω))
+    (hΩ₀ : volume (frontier Ω) = 0) (hΦ : IsC1Dense Φ Ω) (hKL : klDiv ρ₀ π ≠ ∞)
     (g : EuclideanSpace ℝ (Fin d) → ℝ) (hg : ContinuousOn g Ω) :
     Tendsto (fun t ↦ ∫ x, g x ∂ρ₀.map (T t)) atTop (𝓝 (∫ x, g x ∂π)) := by
   have : CompactSpace Ω := isCompact_iff_compactSpace.1 hS.isCompact
@@ -1672,14 +1686,16 @@ theorem convergence_to_target (hU : IsSteinUniversal Φ s Ω) (hKL : klDiv ρ₀
   have hτ : Tendsto (fun k ↦ ns (ψ k)) atTop atTop := hns.comp hψ.tendsto_atTop
   have hev : ∀ᶠ k in atTop, ((u (ns (ψ k)) : Measure Ω).map (↑)) = ρ₀.map (T (ns (ψ k))) :=
     (hτ.eventually_ge_atTop 0).mono fun k hk ↦ hu hk
-  -- Its limit has a zero KSD (Lemma 13), hence is `π` (Proposition 1).
+  -- Its limit has a zero KSD (Lemma 13) and a density with respect to `π` (Lemma 14), hence is `π`
+  -- (Proposition 1).
   have hlim' (g : EuclideanSpace ℝ (Fin d) → ℝ) (hg : ContinuousOn g Ω) :
       Tendsto (fun k ↦ ∫ x, g x ∂ρ₀.map (T (ns (ψ k)))) atTop
         (𝓝 (∫ x, g x ∂(ρ_lim : Measure Ω).map (↑))) :=
     (hweak hlim g hg).congr' (hev.mono fun k hk ↦ by simp only [Function.comp_apply, hk])
   have hπ : (ρ_lim : Measure Ω).map (↑) = π :=
-    (ksd_vanishes_only_at_target hS hU (ae_map_subtypeVal_mem hΩm)).1
-      (limit_points_ksd_eq_zero hS hT hKL hτ hlim')
+    (ksd_vanishes_only_at_target hS hΩc hΩ₀ hΦ
+      (limit_points_absolutelyContinuous hS hT hKL hτ hlim')).1
+        (limit_points_ksd_eq_zero hS hT hKL hτ hlim')
   exact ⟨ψ, by simpa only [hπ] using hlim' g hg⟩
 
 end KSDConvergence

@@ -75,14 +75,14 @@
     "SVGD.time_derivative_kl_antitoneOn",
     "SVGD.ksd_eq_zero_iff",
     "SVGD.steinWitness_eq_zero_iff",
-    "SVGD.isSteinUniversal_iff",
-    "SVGD.isSteinUniversal_iff_mean",
     "SVGD.ksd_vanishes_only_at_target",
+    "SVGD.isC1Dense_weighted_gaussian",
     "SVGD.barbalat",
     "SVGD.ksd_uniform_continuity_le",
     "SVGD.ksd_uniform_continuity",
     "SVGD.ksd_convergence",
     "SVGD.limit_points_ksd_eq_zero",
+    "SVGD.limit_points_absolutelyContinuous",
     "SVGD.convergence_to_target"
   ],
   "permitted_axioms": [
