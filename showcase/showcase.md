@@ -1505,11 +1505,10 @@ goal <- crit, P1
 ```
 
 For the particles, [Theorem 7](#SVGD.convergence_to_target) states that the average of $g$ over the positions at time $t$,
-$\mathbb{E}_{x \sim \rho_0}[g(T_t(x))]$, tends to its average under $\pi$. By
-[Proposition 2](#SVGD.isC1Dense_weighted_gaussian), it applies to the domain and to the kernel of the SVGD simulation above, although
-$\partial \Omega$ has a cusp and two corners. It has three limitations. It gives no rate of convergence. It concerns the continuous-time
-dynamics, and not the iteration of SVGD. Finally, the assumption $\mathrm{KL}(\rho_0 \,\|\, \pi) <
-\infty$ excludes the empirical measures of finitely many particles.
+$\mathbb{E}_{x \sim \rho_0}[g(T_t(x))]$, tends to its average under $\pi$. It has
+three limitations. It gives no rate of convergence. It concerns the continuous-time dynamics, and
+not the iteration of SVGD. Finally, the assumption $\mathrm{KL}(\rho_0 \,\|\, \pi) < \infty$
+excludes the empirical measures of finitely many particles.
 
 The two assumptions on $\Omega$ cannot be removed. If $\Omega^\circ$ is not connected, each connected
 component keeps its mass, as the particles move continuously and stay in $\Omega^\circ$. If
