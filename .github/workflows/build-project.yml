@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 1
 
       - name: Build, test and lint project
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # 2026-01-15
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # 2026-01-15
         with:
           build: true
           test: true
